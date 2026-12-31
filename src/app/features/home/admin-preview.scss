@@ -1,3 +1,5 @@
+.admin { background: #e7efff; }
+
 .admin__head {
   display: flex;
   justify-content: space-between;
@@ -14,7 +16,7 @@
 .admin__range {
   display: inline-flex;
   padding: 4px;
-  border: 1px solid var(--line);
+  border: 1px solid #c9d7f5;
   border-radius: 999px;
   background: white;
 }
@@ -29,10 +31,7 @@
   cursor: pointer;
 }
 
-.admin__range button.is-on {
-  background: var(--charcoal);
-  color: white;
-}
+.admin__range button.is-on { background: var(--charcoal); color: white; }
 
 .admin__kpis {
   display: grid;
@@ -44,7 +43,7 @@
 .admin__kpis article,
 .chart,
 .reports {
-  border: 1px solid var(--line);
+  border: 1px solid #d5e2f8;
   border-radius: 22px;
   background: white;
 }
@@ -53,10 +52,11 @@
 .admin__kpis p { margin: 0 0 8px; color: var(--ink-soft); font-size: 14px; }
 .admin__kpis strong { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: -0.03em; }
 
-.admin__grid {
+.admin__charts {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
+  grid-template-columns: 1fr 1fr;
   gap: 16px;
+  margin-bottom: 16px;
 }
 
 .chart, .reports { padding: 20px; }
@@ -64,13 +64,19 @@
 .chart h3, .reports h3 { font-size: 1.15rem; margin-bottom: 0; }
 .chart__head p, .reports span { margin: 0; color: var(--ink-soft); }
 
+.chart__line { width: 100%; height: auto; margin-top: 8px; }
+.chart__line polygon { fill: rgba(37, 99, 235, 0.12); }
+.chart__line polyline { fill: none; stroke: #2563eb; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.chart__line circle { fill: white; stroke: #2563eb; stroke-width: 2.5; }
+.chart__line text { fill: #6b7280; font-size: 11px; }
+
 .chart__bars {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   gap: 10px;
   align-items: end;
-  height: 220px;
+  height: 200px;
   margin-top: 18px;
 }
 
@@ -93,18 +99,14 @@
   min-height: 12px;
 }
 
-.reports ul { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
-.reports li {
-  display: grid;
-  gap: 4px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-}
-.reports .btn { width: 100%; }
+.reports ul { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.reports li { display: grid; gap: 4px; }
+.reports .btn { width: fit-content; }
 
 @media (max-width: 960px) {
-  .admin__head, .admin__grid { display: grid; grid-template-columns: 1fr; }
+  .admin__head, .admin__charts, .reports ul { display: grid; grid-template-columns: 1fr; }
   .admin__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reports .btn { width: 100%; }
 }
 
 @media (max-width: 700px) {

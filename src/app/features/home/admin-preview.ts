@@ -3,26 +3,33 @@ import { RouterLink } from '@angular/router';
 
 type RangeKey = 'week' | 'month';
 
-type SalesPoint = {
+type ChartPoint = {
   label: string;
-  value: number;
+  sales: number;
+  orders: number;
 };
 
-const WEEK: SalesPoint[] = [
-  { label: 'Mon', value: 18 },
-  { label: 'Tue', value: 24 },
-  { label: 'Wed', value: 21 },
-  { label: 'Thu', value: 32 },
-  { label: 'Fri', value: 28 },
-  { label: 'Sat', value: 36 },
-  { label: 'Sun', value: 30 },
+type LineCoord = {
+  label: string;
+  x: number;
+  y: number;
+};
+
+const WEEK: ChartPoint[] = [
+  { label: 'Mon', sales: 18, orders: 12 },
+  { label: 'Tue', sales: 24, orders: 16 },
+  { label: 'Wed', sales: 21, orders: 14 },
+  { label: 'Thu', sales: 32, orders: 22 },
+  { label: 'Fri', sales: 28, orders: 19 },
+  { label: 'Sat', sales: 36, orders: 25 },
+  { label: 'Sun', sales: 30, orders: 21 },
 ];
 
-const MONTH: SalesPoint[] = [
-  { label: 'W1', value: 42 },
-  { label: 'W2', value: 51 },
-  { label: 'W3', value: 47 },
-  { label: 'W4', value: 63 },
+const MONTH: ChartPoint[] = [
+  { label: 'W1', sales: 42, orders: 28 },
+  { label: 'W2', sales: 51, orders: 34 },
+  { label: 'W3', sales: 47, orders: 31 },
+  { label: 'W4', sales: 63, orders: 41 },
 ];
 
 @Component({
@@ -41,7 +48,27 @@ export class AdminPreview {
   ];
 
   readonly points = computed(() => (this.range() === 'week' ? WEEK : MONTH));
-  readonly maxValue = computed(() => Math.max(...this.points().map((point) => point.value)));
+  readonly maxOrders = computed(() => Math.max(...this.points().map((point) => point.orders)));
+  readonly line = computed(() => {
+    const points = this.points();
+    const max = Math.max(...points.map((point) => point.sales));
+    const width = 320;
+    const height = 176;
+    const left = 18;
+    const right = 18;
+    const top = 12;
+    const plotBottom = 146;
+    const innerWidth = width - left - right;
+    const innerHeight = plotBottom - top;
+    const coords: LineCoord[] = points.map((point, index) => ({
+      label: point.label,
+      x: left + (points.length === 1 ? innerWidth / 2 : (index * innerWidth) / (points.length - 1)),
+      y: top + innerHeight - (point.sales / max) * innerHeight,
+    }));
+    const path = coords.map((point) => `${point.x},${point.y}`).join(' ');
+    const area = `${left},${plotBottom} ${path} ${coords[coords.length - 1].x},${plotBottom}`;
+    return { width, height, coords, path, area };
+  });
   readonly kpis = computed(() =>
     this.range() === 'week'
       ? [
@@ -63,6 +90,6 @@ export class AdminPreview {
   }
 
   barHeight(value: number): string {
-    return `${Math.round((value / this.maxValue()) * 100)}%`;
+    return `${Math.round((value / this.maxOrders()) * 100)}%`;
   }
 }
