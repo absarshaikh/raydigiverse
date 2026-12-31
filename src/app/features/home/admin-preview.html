@@ -1,0 +1,56 @@
+<section class="section section--muted admin" aria-labelledby="admin-preview-title">
+  <div class="container">
+    <div class="admin__head">
+      <div>
+        <p class="eyebrow">Admin preview</p>
+        <h2 id="admin-preview-title">A glimpse of sales charts and reports.</h2>
+        <p class="lead">
+          Sample KPIs, a sales chart, and a short reports list. This is a preview of an admin panel, not a live dashboard.
+        </p>
+      </div>
+      <div class="admin__range" role="group" aria-label="Sample sales range">
+        <button type="button" [class.is-on]="range() === 'week'" [attr.aria-pressed]="range() === 'week'" (click)="setRange('week')">7 days</button>
+        <button type="button" [class.is-on]="range() === 'month'" [attr.aria-pressed]="range() === 'month'" (click)="setRange('month')">4 weeks</button>
+      </div>
+    </div>
+
+    <div class="admin__kpis">
+      @for (item of kpis(); track item.label) {
+        <article>
+          <p>{{ item.label }}</p>
+          <strong>{{ item.value }}</strong>
+        </article>
+      }
+    </div>
+
+    <div class="admin__grid">
+      <article class="chart" aria-labelledby="sales-chart-title">
+        <div class="chart__head">
+          <h3 id="sales-chart-title">Sample sales</h3>
+          <p>{{ range() === 'week' ? 'Last 7 days' : 'Last 4 weeks' }}</p>
+        </div>
+        <div class="chart__bars" role="img" [attr.aria-label]="range() === 'week' ? 'Sample sales bars for the last 7 days' : 'Sample sales bars for the last 4 weeks'">
+          @for (point of points(); track point.label) {
+            <div class="chart__col">
+              <span class="chart__bar" [style.height]="barHeight(point.value)"></span>
+              <span>{{ point.label }}</span>
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="reports">
+        <h3>Sample reports</h3>
+        <ul>
+          @for (report of reports; track report.name) {
+            <li>
+              <strong>{{ report.name }}</strong>
+              <span>{{ report.detail }}</span>
+            </li>
+          }
+        </ul>
+        <a class="btn btn--ghost" routerLink="/services/custom-software-development">See custom software work</a>
+      </article>
+    </div>
+  </div>
+</section>
