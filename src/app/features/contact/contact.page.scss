@@ -10,6 +10,7 @@
 .aside {
   display: grid;
   gap: 16px;
+  min-width: 0;
 }
 
 .form-fallback {
@@ -88,6 +89,13 @@ h2 {
 }
 
 #chat {
+  min-width: 0;
   scroll-margin-top: 96px;
-  padding-bottom: 88px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 860px) {
+  #chat {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
 }

@@ -7,6 +7,7 @@ import {
   OnDestroy,
   PLATFORM_ID,
   ViewChild,
+  afterRenderEffect,
   inject,
   signal,
 } from '@angular/core';
@@ -56,7 +57,6 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
   private nextId = 1;
   private timers: ReturnType<typeof setTimeout>[] = [];
-  private shouldScroll = false;
   private shouldFocus = false;
 
   @ViewChild('thread') private thread?: ElementRef<HTMLElement>;
@@ -87,23 +87,35 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
 
   constructor() {
     this.push('assistant', "Hello — I'm the Ray's Digiverse assistant. What are you looking to build?");
+    afterRenderEffect(() => {
+      this.messages();
+      this.typing();
+      this.step();
+      this.hint();
+      this.scrollToLatest();
+    });
   }
 
   ngAfterViewChecked(): void {
-    if (this.shouldScroll && this.thread) {
-      const thread = this.thread.nativeElement;
-      thread.scrollTop = thread.scrollHeight;
-      this.shouldScroll = false;
-      if (isPlatformBrowser(this.platformId)) {
-        requestAnimationFrame(() => {
-          thread.scrollTop = thread.scrollHeight;
-        });
-      }
-    }
     if (this.shouldFocus && this.composerInput) {
       this.composerInput.nativeElement.focus();
       this.shouldFocus = false;
     }
+  }
+
+  private scrollToLatest(): void {
+    const thread = this.thread?.nativeElement;
+    if (!thread || !isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    const pin = () => {
+      thread.scrollTop = thread.scrollHeight;
+    };
+    pin();
+    requestAnimationFrame(() => {
+      pin();
+      requestAnimationFrame(pin);
+    });
   }
 
   ngOnDestroy(): void {
@@ -307,7 +319,6 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
     this.hint.set('');
     this.step.set('sending');
     this.typing.set(true);
-    this.shouldScroll = true;
 
     this.enquiry.submit(this.answers).subscribe({
       next: () => {
@@ -357,7 +368,6 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
 
   private replyLater(text: string, next: ChatStep): void {
     this.typing.set(true);
-    this.shouldScroll = true;
     const delay = this.prefersReducedMotion() ? 0 : 420;
     this.timers.push(
       setTimeout(() => {
@@ -371,7 +381,6 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
 
   private push(role: ChatRole, text: string, href?: string, hrefLabel?: string): void {
     this.messages.update((items) => [...items, { id: this.nextId++, role, text, href, hrefLabel }]);
-    this.shouldScroll = true;
   }
 
   private prefersReducedMotion(): boolean {
