@@ -91,8 +91,14 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
 
   ngAfterViewChecked(): void {
     if (this.shouldScroll && this.thread) {
-      this.thread.nativeElement.scrollTop = this.thread.nativeElement.scrollHeight;
+      const thread = this.thread.nativeElement;
+      thread.scrollTop = thread.scrollHeight;
       this.shouldScroll = false;
+      if (isPlatformBrowser(this.platformId)) {
+        requestAnimationFrame(() => {
+          thread.scrollTop = thread.scrollHeight;
+        });
+      }
     }
     if (this.shouldFocus && this.composerInput) {
       this.composerInput.nativeElement.focus();

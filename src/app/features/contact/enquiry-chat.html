@@ -33,44 +33,46 @@
     }
   </div>
 
-  @if (chips().length && !typing() && step() !== 'sending') {
-    <div class="chips" role="group" [attr.aria-label]="step() === 'service' ? 'Service options' : 'Quick replies'">
-      @for (chip of chips(); track chip) {
-        <button type="button" class="chip" (click)="choose(chip)">{{ chip }}</button>
-      }
-    </div>
-  }
+  <div class="chat__footer">
+    @if (chips().length && !typing() && step() !== 'sending') {
+      <div class="chips" role="group" [attr.aria-label]="step() === 'service' ? 'Service options' : 'Quick replies'">
+        @for (chip of chips(); track chip) {
+          <button type="button" class="chip" (click)="choose(chip)">{{ chip }}</button>
+        }
+      </div>
+    }
 
-  @if (showComposer() && !typing()) {
-    <form class="composer" (ngSubmit)="submitDraft()">
-      <label class="sr-only" for="enquiry-chat-input">{{ composerLabel() }}</label>
-      @if (step() === 'description') {
-        <textarea
-          id="enquiry-chat-input"
-          #composerInput
-          rows="3"
-          name="draft"
-          [ngModel]="draft()"
-          (ngModelChange)="draft.set($event)"
-          [attr.placeholder]="composerLabel()"
-        ></textarea>
-      } @else {
-        <input
-          id="enquiry-chat-input"
-          #composerInput
-          name="draft"
-          [type]="composerType()"
-          [autocomplete]="composerAutocomplete()"
-          [ngModel]="draft()"
-          (ngModelChange)="draft.set($event)"
-          [attr.placeholder]="composerLabel()"
-        />
-      }
-      <button class="btn btn--primary" type="submit">Send</button>
-    </form>
-  }
+    @if (showComposer() && !typing()) {
+      <form class="composer" (ngSubmit)="submitDraft()">
+        <label class="sr-only" for="enquiry-chat-input">{{ composerLabel() }}</label>
+        @if (step() === 'description') {
+          <textarea
+            id="enquiry-chat-input"
+            #composerInput
+            rows="3"
+            name="draft"
+            [ngModel]="draft()"
+            (ngModelChange)="draft.set($event)"
+            [attr.placeholder]="composerLabel()"
+          ></textarea>
+        } @else {
+          <input
+            id="enquiry-chat-input"
+            #composerInput
+            name="draft"
+            [type]="composerType()"
+            [autocomplete]="composerAutocomplete()"
+            [ngModel]="draft()"
+            (ngModelChange)="draft.set($event)"
+            [attr.placeholder]="composerLabel()"
+          />
+        }
+        <button class="btn btn--primary" type="submit">Send</button>
+      </form>
+    }
 
-  @if (hint()) {
-    <p class="hint" role="alert">{{ hint() }}</p>
-  }
+    @if (hint()) {
+      <p class="hint" role="alert">{{ hint() }}</p>
+    }
+  </div>
 </section>

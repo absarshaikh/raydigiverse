@@ -4,7 +4,7 @@
 
 .dock {
   position: relative;
-  z-index: 46;
+  z-index: 45;
 }
 
 .backdrop {
@@ -12,18 +12,19 @@
   inset: 0;
   border: 0;
   background: rgba(18, 20, 26, 0.42);
-  z-index: 46;
+  z-index: 60;
 }
 
 .panel {
   position: fixed;
+  top: max(12px, env(safe-area-inset-top));
   right: max(16px, env(safe-area-inset-right));
-  bottom: calc(148px + env(safe-area-inset-bottom));
-  z-index: 47;
-  display: grid;
-  grid-template-rows: auto 1fr;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
   width: min(420px, calc(100vw - 24px));
-  height: min(640px, calc(100vh - 128px));
+  max-height: calc(100dvh - 24px);
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -40,6 +41,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex: 0 0 auto;
   padding: 10px 14px;
   border-bottom: 1px solid var(--line);
 }
@@ -57,14 +59,25 @@
   cursor: pointer;
 }
 
+.panel app-enquiry-chat {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .fabs {
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
   bottom: calc(16px + env(safe-area-inset-bottom));
-  z-index: 48;
+  z-index: 45;
   display: grid;
   justify-items: end;
   gap: 10px;
+}
+
+.fabs--hidden {
+  display: none;
 }
 
 .fab {
@@ -110,12 +123,12 @@
 
 @media (max-width: 640px) {
   .panel {
+    top: max(8px, env(safe-area-inset-top));
     right: 8px;
     left: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
     width: auto;
-    bottom: calc(140px + env(safe-area-inset-bottom));
-    height: calc(100vh - 168px);
-    max-height: calc(100dvh - 168px);
+    max-height: calc(100dvh - 16px);
   }
 }
 
