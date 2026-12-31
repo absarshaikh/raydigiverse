@@ -5,7 +5,7 @@
         <p class="eyebrow">Storefront preview</p>
         <h2 id="shop-preview-title">A glimpse of ecommerce we can build.</h2>
         <p class="lead">
-          Four sample products with add to cart and favourites. This is a local preview, not a live shop or checkout.
+          Four sample products with alternate views, add to cart, and favourites. This is a local preview, not a live shop or checkout.
         </p>
       </div>
       <div class="shop__tools">
@@ -24,9 +24,16 @@
 
     <div class="shop__grid">
       @for (product of products; track product.id) {
-        <article class="product">
+        <article
+          class="product"
+          [style.--rx]="tiltX(product.id)"
+          [style.--ry]="tiltY(product.id)"
+          (pointerenter)="previewHover(product.id)"
+          (pointermove)="tiltCard($event, product.id)"
+          (pointerleave)="leaveCard(product.id)"
+        >
           <div class="product__media">
-            <img [src]="product.image" [alt]="product.name" width="640" height="640" />
+            <img [src]="shownImage(product).src" [alt]="product.name + ', ' + shownImage(product).label + ' view'" width="640" height="640" />
             <button
               class="fav"
               type="button"
@@ -39,6 +46,19 @@
                 <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
               </svg>
             </button>
+            <div class="views" role="group" [attr.aria-label]="product.name + ' views'">
+              @for (view of product.views; track view.src; let index = $index) {
+                <button
+                  type="button"
+                  [class.is-on]="shownView(product) === index"
+                  [attr.aria-pressed]="shownView(product) === index"
+                  [attr.aria-label]="product.name + ' ' + view.label + ' view'"
+                  (click)="selectView(product.id, index)"
+                >
+                  <img [src]="view.src" alt="" width="48" height="48" />
+                </button>
+              }
+            </div>
           </div>
           <div class="product__body">
             <p class="product__cat">{{ product.category }}</p>
