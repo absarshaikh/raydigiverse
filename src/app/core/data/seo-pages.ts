@@ -57,9 +57,9 @@ export const PAGE_SEO = {
     keywords: 'custom software development company, MVP development for startups, website development company India',
   },
   demo: {
-    title: `Checkpoint Run Game Demo | ${BRAND}`,
+    title: `Ridge Ride Offroad Bike Game Demo | ${BRAND}`,
     description:
-      'Play Checkpoint Run, an original browser game demo from Ray\'s Digiverse. Reach the checkpoint, clear hurdles, and keep a session top score.',
+      'Play Ridge Ride, an original browser game demo from Ray\'s Digiverse. Ride offroad trails, clear bumps and hurdles, and keep a session top score.',
     path: 'demo',
     keywords: 'browser game demo, interactive web demo, custom web application development',
   },

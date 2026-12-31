@@ -1,0 +1,27 @@
+<div class="game" [attr.data-game-status]="status()" [attr.data-game-score]="score()" [attr.data-game-top]="topScore()">
+  <div class="game__hud">
+    <p>Score <strong>{{ score() }}</strong></p>
+    <p>Session top <strong>{{ topScore() }}</strong></p>
+    <p>Lives <strong>{{ lives() }}</strong></p>
+    <button class="btn btn--primary" type="button" (click)="start()">{{ status() === 'ready' ? 'Start' : 'Play again' }}</button>
+  </div>
+
+  <canvas
+    #board
+    class="game__board"
+    width="960"
+    height="420"
+    tabindex="0"
+    role="img"
+    aria-label="Ridge Ride offroad bike game board"
+  ></canvas>
+
+  <div class="game__pad" aria-label="Touch controls">
+    <button type="button" (pointerdown)="hold('left', true)" (pointerup)="hold('left', false)" (pointerleave)="hold('left', false)" (pointercancel)="hold('left', false)">Brake</button>
+    <button type="button" (pointerdown)="hold('jump', true); jump()" (pointerup)="hold('jump', false)" (pointerleave)="hold('jump', false)" (pointercancel)="hold('jump', false)">Jump</button>
+    <button type="button" (pointerdown)="hold('right', true)" (pointerup)="hold('right', false)" (pointerleave)="hold('right', false)" (pointercancel)="hold('right', false)">Ride</button>
+  </div>
+
+  <p class="game__note" aria-live="polite">{{ message() }}</p>
+  <p class="game__help">Keyboard: arrow keys or A and D to brake and ride, Space, W, or Up to jump. Touch: use Brake, Jump, and Ride. The session top score stays until this tab is closed.</p>
+</div>

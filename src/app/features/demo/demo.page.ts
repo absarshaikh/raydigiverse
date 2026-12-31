@@ -3,12 +3,12 @@ import { RouterLink } from '@angular/router';
 import { PAGE_SEO } from '../../core/data/seo-pages';
 import { SeoService } from '../../core/services/seo.service';
 import { PageHero } from '../../shared/components/page-hero/page-hero';
-import { CheckpointGame } from './checkpoint-game';
+import { RidgeRide } from './ridge-ride';
 
 @Component({
   selector: 'app-demo-page',
   standalone: true,
-  imports: [RouterLink, PageHero, CheckpointGame],
+  imports: [RouterLink, PageHero, RidgeRide],
   templateUrl: './demo.page.html',
   styleUrl: './demo.page.scss',
 })
