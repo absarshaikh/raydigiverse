@@ -85,6 +85,15 @@ h1 {
   font-size: 1rem;
 }
 
+#professional-experience .heading {
+  margin-bottom: 36px;
+  max-width: 720px;
+}
+
+#professional-experience h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
 .work a {
   color: var(--accent);
   font-weight: 600;
