@@ -7,10 +7,24 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.raysdigiverse.com" }],
+      "destination": "https://raysdigiverse.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.raysdigiverse.com" }],
       "destination": "https://raysdigiverse.com/:path*",
       "permanent": true
+    }
+  ],
+  "routes": [
+    { "handle": "filesystem" },
+    {
+      "src": "^/(?!api(?:/|$)).*",
+      "status": 404,
+      "dest": "/404.html"
     }
   ],
   "headers": [
