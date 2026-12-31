@@ -1,19 +1,48 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, HostListener, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 type DemoProduct = {
   id: string;
   name: string;
   category: string;
+  blurb: string;
   price: number;
-  tone: 'citrus' | 'brew' | 'gold' | 'linen';
+  image: string;
 };
 
 const PRODUCTS: DemoProduct[] = [
-  { id: 'citrus', name: 'Citrus Spark', category: 'Sample beverage', price: 149, tone: 'citrus' },
-  { id: 'brew', name: 'Night Orchard Brew', category: 'Sample beverage', price: 189, tone: 'brew' },
-  { id: 'hoops', name: 'Mira Gold Hoops', category: 'Sample jewellery', price: 2450, tone: 'gold' },
-  { id: 'tote', name: 'Linen Market Tote', category: 'Sample lifestyle', price: 890, tone: 'linen' },
+  {
+    id: 'citrus',
+    name: 'Citrus Spark',
+    category: 'Sample beverage',
+    blurb: 'A chilled citrus drink for the preview shelf.',
+    price: 149,
+    image: 'products/citrus-spark.jpg',
+  },
+  {
+    id: 'brew',
+    name: 'Night Orchard Brew',
+    category: 'Sample beverage',
+    blurb: 'Cold brew in a dark bottle, shown as a sample.',
+    price: 189,
+    image: 'products/night-orchard-brew.jpg',
+  },
+  {
+    id: 'hoops',
+    name: 'Mira Gold Hoops',
+    category: 'Sample jewellery',
+    blurb: 'Polished hoops from the sample jewellery edit.',
+    price: 2450,
+    image: 'products/mira-gold-hoops.jpg',
+  },
+  {
+    id: 'tote',
+    name: 'Linen Market Tote',
+    category: 'Sample lifestyle',
+    blurb: 'A linen tote for the sample lifestyle shelf.',
+    price: 890,
+    image: 'products/linen-market-tote.jpg',
+  },
 ];
 
 @Component({
@@ -75,8 +104,7 @@ export class ShopPreview {
   }
 
   addToCart(product: DemoProduct): void {
-    const next = { ...this.cart(), [product.id]: this.qtyInCart(product.id) + 1 };
-    this.cart.set(next);
+    this.cart.set({ ...this.cart(), [product.id]: this.qtyInCart(product.id) + 1 });
     this.cartOpen.set(true);
     this.notice.set(`${product.name} added to the preview cart.`);
   }
@@ -94,5 +122,14 @@ export class ShopPreview {
 
   toggleCart(): void {
     this.cartOpen.update((open) => !open);
+  }
+
+  closeCart(): void {
+    this.cartOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeCart();
   }
 }
