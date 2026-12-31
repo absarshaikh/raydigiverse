@@ -3,6 +3,7 @@ import {
   AfterViewChecked,
   Component,
   ElementRef,
+  Input,
   OnDestroy,
   PLATFORM_ID,
   ViewChild,
@@ -48,6 +49,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   styleUrl: './enquiry-chat.scss',
 })
 export class EnquiryChat implements AfterViewChecked, OnDestroy {
+  @Input() compact = false;
+
   private readonly enquiry = inject(EnquiryService);
   private readonly analytics = inject(AnalyticsService);
   private readonly platformId = inject(PLATFORM_ID);
@@ -99,6 +102,12 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
 
   ngOnDestroy(): void {
     this.timers.forEach((timer) => clearTimeout(timer));
+  }
+
+  focusStart(): void {
+    this.shouldFocus = true;
+    const chip = this.thread?.nativeElement.parentElement?.querySelector<HTMLButtonElement>('button.chip');
+    chip?.focus();
   }
 
   chips(): string[] {

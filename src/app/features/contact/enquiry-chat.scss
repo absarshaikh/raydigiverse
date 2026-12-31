@@ -211,10 +211,32 @@
   }
 }
 
+.chat--compact {
+  min-height: 0;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  grid-template-rows: auto minmax(96px, 1fr) auto auto auto;
+}
+
+.chat--compact .chat__thread {
+  min-height: 96px;
+}
+
+.chat--compact .chat__header {
+  padding: 12px 14px;
+}
+
 @media (max-width: 640px) {
   .chat {
     min-height: 520px;
     grid-template-rows: auto minmax(240px, 48vh) auto auto auto;
+  }
+
+  .chat--compact {
+    min-height: 0;
+    grid-template-rows: auto minmax(88px, 1fr) auto auto auto;
   }
 
   .composer {

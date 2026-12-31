@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { EnquiryFab } from '../enquiry-fab/enquiry-fab';
 import { Footer } from '../footer/footer';
 import { Header } from '../header/header';
 import { OfferBar } from '../offer-bar/offer-bar';
@@ -7,7 +8,7 @@ import { OfferBar } from '../offer-bar/offer-bar';
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [RouterOutlet, Header, Footer, OfferBar],
+  imports: [RouterOutlet, Header, Footer, OfferBar, EnquiryFab],
   template: `
     <a class="skip" href="#main">Skip to content</a>
     <app-offer-bar />
@@ -16,6 +17,7 @@ import { OfferBar } from '../offer-bar/offer-bar';
       <router-outlet />
     </main>
     <app-footer />
+    <app-enquiry-fab />
   `,
   styles: `
     :host {

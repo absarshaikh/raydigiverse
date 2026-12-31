@@ -1,0 +1,136 @@
+:host {
+  display: contents;
+}
+
+.dock {
+  position: relative;
+  z-index: 46;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  border: 0;
+  background: rgba(18, 20, 26, 0.42);
+  z-index: 46;
+}
+
+.panel {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(148px + env(safe-area-inset-bottom));
+  z-index: 47;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: min(420px, calc(100vw - 24px));
+  height: min(640px, calc(100vh - 128px));
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(18, 20, 26, 0.22);
+  overflow: hidden;
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.panel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel__bar h2 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.panel__close {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fabs {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 48;
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+
+.fab {
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.fab svg {
+  width: 24px;
+  height: 24px;
+}
+
+.fab--chat {
+  background: var(--accent);
+}
+
+.fab--chat:hover,
+.fab--chat:focus-visible {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.34);
+}
+
+.fab--whatsapp {
+  width: 44px;
+  height: 44px;
+  background: #128c7e;
+  box-shadow: 0 10px 22px rgba(18, 140, 126, 0.28);
+}
+
+.fab--whatsapp:hover,
+.fab--whatsapp:focus-visible {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+  .panel {
+    right: 8px;
+    left: 8px;
+    width: auto;
+    bottom: calc(140px + env(safe-area-inset-bottom));
+    height: calc(100vh - 168px);
+    max-height: calc(100dvh - 168px);
+  }
+}
+
+@media print {
+  :host,
+  .dock,
+  .fabs,
+  .panel,
+  .backdrop {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab {
+    transition: none;
+  }
+}
