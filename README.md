@@ -89,6 +89,14 @@ npm run serve:ssr:rays-digiverse
 
 SSR only renders for allowed hosts. Localhost and `raysdigiverse.com` are listed in `angular.json`. Add any other production host there or set `NG_ALLOWED_HOSTS`.
 
+## Google Analytics
+
+The GA4 measurement ID is `googleAnalyticsId` in `src/app/core/data/site-config.ts`.
+
+Prerender and the Vercel static build do not execute Google Analytics. After hydration, `AnalyticsService` injects the official gtag snippet only when that ID is set. The first `gtag('config', id)` records the landing page. Later Angular `NavigationEnd` events call `gtag('config', id, { page_path })` so client-side route changes are counted.
+
+This project does not set a Content Security Policy. If one is added later, allow `https://www.googletagmanager.com` and `https://www.google-analytics.com`.
+
 ## Enquiry email
 
 The contact form always returns an on-screen acknowledgement and stores submissions in `data/enquiries.jsonl`.

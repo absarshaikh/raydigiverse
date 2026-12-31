@@ -12,6 +12,7 @@ export const SITE = {
   linkedinUrl: '',
   location: 'Mira Road East, Maharashtra, India',
   locationShort: 'India',
+  googleAnalyticsId: 'G-FGLLLWYY41',
 } as const;
 
 export const NAV: { label: string; path: string }[] = [
