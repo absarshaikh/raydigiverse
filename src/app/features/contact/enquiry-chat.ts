@@ -7,6 +7,7 @@ import {
   OnDestroy,
   PLATFORM_ID,
   ViewChild,
+  afterNextRender,
   afterRenderEffect,
   inject,
   signal,
@@ -58,6 +59,9 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
   private nextId = 1;
   private timers: ReturnType<typeof setTimeout>[] = [];
   private shouldFocus = false;
+  private viewportBound = false;
+  private lastViewportHeight = 0;
+  private readonly syncViewport = () => this.applyViewport();
 
   @ViewChild('thread') private thread?: ElementRef<HTMLElement>;
   @ViewChild('composerInput') private composerInput?: ElementRef<HTMLInputElement | HTMLTextAreaElement>;
@@ -87,6 +91,7 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
 
   constructor() {
     this.push('assistant', "Hello — I'm the Ray's Digiverse assistant. What are you looking to build?");
+    afterNextRender(() => this.bindViewport());
     afterRenderEffect(() => {
       this.messages();
       this.typing();
@@ -100,7 +105,12 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
     if (this.shouldFocus && this.composerInput) {
       this.composerInput.nativeElement.focus();
       this.shouldFocus = false;
+      this.revealComposer();
     }
+  }
+
+  onComposerFocus(): void {
+    this.revealComposer();
   }
 
   private scrollToLatest(): void {
@@ -120,6 +130,59 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
 
   ngOnDestroy(): void {
     this.timers.forEach((timer) => clearTimeout(timer));
+    this.unbindViewport();
+  }
+
+  private bindViewport(): void {
+    if (!isPlatformBrowser(this.platformId) || this.viewportBound) {
+      return;
+    }
+    this.viewportBound = true;
+    window.visualViewport?.addEventListener('resize', this.syncViewport);
+    window.visualViewport?.addEventListener('scroll', this.syncViewport);
+    window.addEventListener('resize', this.syncViewport);
+    this.applyViewport();
+  }
+
+  private unbindViewport(): void {
+    if (!this.viewportBound || !isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    window.visualViewport?.removeEventListener('resize', this.syncViewport);
+    window.visualViewport?.removeEventListener('scroll', this.syncViewport);
+    window.removeEventListener('resize', this.syncViewport);
+    this.viewportBound = false;
+  }
+
+  private applyViewport(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    const viewport = window.visualViewport;
+    const height = Math.round(viewport?.height ?? window.innerHeight);
+    const offset = Math.round(viewport?.offsetTop ?? 0);
+    const keyboard = Math.max(0, Math.round(window.innerHeight - height - offset));
+    const root = document.documentElement;
+    root.style.setProperty('--enquiry-vv-height', `${height}px`);
+    root.style.setProperty('--enquiry-vv-offset', `${offset}px`);
+    root.style.setProperty('--enquiry-keyboard', `${keyboard}px`);
+    const shrunk = this.lastViewportHeight > 0 && height < this.lastViewportHeight - 60;
+    this.lastViewportHeight = height;
+    if (keyboard > 80 || shrunk) {
+      this.revealComposer();
+      this.scrollToLatest();
+    }
+  }
+
+  private revealComposer(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    const input = this.composerInput?.nativeElement;
+    const target = input?.closest('.chat__footer') ?? input;
+    target?.scrollIntoView({ block: 'end', inline: 'nearest' });
+    const thread = this.thread?.nativeElement;
+    thread?.scrollTo({ top: thread.scrollHeight });
   }
 
   focusStart(): void {

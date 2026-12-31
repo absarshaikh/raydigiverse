@@ -125,16 +125,24 @@
   .fabs--contact {
     display: none;
   }
+
+  .panel {
+    top: calc(var(--enquiry-vv-offset, 0px) + max(8px, env(safe-area-inset-top)));
+    right: 12px;
+    left: 12px;
+    bottom: auto;
+    width: auto;
+    height: calc(
+      var(--enquiry-vv-height, 100dvh) - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom))
+    );
+    max-height: none;
+  }
 }
 
 @media (max-width: 640px) {
   .panel {
-    top: max(8px, env(safe-area-inset-top));
     right: 8px;
     left: 8px;
-    bottom: max(8px, env(safe-area-inset-bottom));
-    width: auto;
-    max-height: calc(100dvh - 16px);
   }
 }
 

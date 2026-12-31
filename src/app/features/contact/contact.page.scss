@@ -91,6 +91,7 @@ h2 {
 #chat {
   min-width: 0;
   scroll-margin-top: 96px;
+  scroll-margin-bottom: calc(16px + env(safe-area-inset-bottom));
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
 
