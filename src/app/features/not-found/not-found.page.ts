@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, RESPONSE_INIT, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PAGE_SEO } from '../../core/data/seo-pages';
 import { SeoService } from '../../core/services/seo.service';
@@ -27,8 +27,12 @@ import { PageHero } from '../../shared/components/page-hero/page-hero';
 })
 export class NotFoundPage implements OnInit {
   private readonly seo = inject(SeoService);
+  private readonly responseInit = inject(RESPONSE_INIT, { optional: true });
 
   ngOnInit(): void {
+    if (this.responseInit) {
+      this.responseInit.status = 404;
+    }
     this.seo.apply(PAGE_SEO.notFound);
   }
 }

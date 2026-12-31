@@ -28,7 +28,7 @@ export class SeoService {
     if (merged.keywords) {
       this.meta.updateTag({ name: 'keywords', content: merged.keywords });
     }
-    this.meta.updateTag({ name: 'robots', content: 'index, follow' });
+    this.meta.updateTag({ name: 'robots', content: merged.robots ?? 'index, follow' });
     this.meta.updateTag({ name: 'geo.region', content: 'IN' });
     this.meta.updateTag({ name: 'geo.placename', content: SITE.location });
 
@@ -38,12 +38,15 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:locale', content: SITE.locale });
     this.meta.updateTag({ property: 'og:site_name', content: SITE.name });
-    this.meta.updateTag({ property: 'og:image', content: absoluteUrl('og-image.svg') });
+    this.meta.updateTag({ property: 'og:image', content: absoluteUrl('og-image.png') });
+    this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+    this.meta.updateTag({ property: 'og:image:height', content: '630' });
+    this.meta.updateTag({ property: 'og:image:type', content: 'image/png' });
 
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: merged.title });
     this.meta.updateTag({ name: 'twitter:description', content: merged.description });
-    this.meta.updateTag({ name: 'twitter:image', content: absoluteUrl('og-image.svg') });
+    this.meta.updateTag({ name: 'twitter:image', content: absoluteUrl('og-image.png') });
 
     this.setCanonical(canonical);
     this.setJsonLd(merged);
@@ -80,6 +83,9 @@ export class SeoService {
           description: DEFAULT_SEO.description,
           areaServed: 'IN',
           slogan: SITE.tagline,
+          telephone: SITE.phoneDisplay,
+          ...(SITE.email ? { email: SITE.email } : {}),
+          ...(SITE.linkedinUrl ? { sameAs: [SITE.linkedinUrl] } : {}),
           address: {
             '@type': 'PostalAddress',
             addressLocality: 'Mira Road East',

@@ -82,6 +82,11 @@ h2 {
   font-size: 1.3rem;
 }
 
+.optional {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
 @media (max-width: 860px) {
   .layout {
     grid-template-columns: 1fr;

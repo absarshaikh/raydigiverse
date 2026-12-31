@@ -24,11 +24,11 @@
               <input type="email" formControlName="email" autocomplete="email" />
             </label>
             <label>
-              Company Name
+              Company Name <span class="optional">optional</span>
               <input formControlName="company" autocomplete="organization" />
             </label>
             <label>
-              Phone Number
+              Phone Number <span class="optional">optional</span>
               <input formControlName="phone" autocomplete="tel" />
             </label>
             <label>
@@ -58,7 +58,7 @@
           </label>
 
           @if (form.invalid && form.touched) {
-            <p class="hint">Please complete every field. The project description should be at least 20 characters.</p>
+            <p class="hint">Please complete the required fields. Company and phone can be skipped. The project description should be at least 20 characters.</p>
           }
           @if (success()) {
             <p class="ok" role="status">{{ success() }}</p>
@@ -77,7 +77,14 @@
     <aside class="aside">
       <article class="card">
         <h2>Other ways to reach us</h2>
-        <p><strong>Business Email</strong><br />{{ site.emailDisplay }}</p>
+        @if (site.email) {
+          <p>
+            <strong>Business Email</strong><br />
+            <a [href]="'mailto:' + site.email">{{ site.emailDisplay }}</a>
+          </p>
+        } @else {
+          <p><strong>Business Email</strong><br />{{ site.emailDisplay }}</p>
+        }
         <p>
           <strong>WhatsApp</strong><br />
           <a [href]="whatsapp" target="_blank" rel="noopener noreferrer">{{ site.phoneDisplay }}</a>

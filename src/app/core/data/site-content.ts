@@ -15,6 +15,7 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: 'custom-software-development',
     title: 'Custom Software Development',
+    heading: 'Custom software development for startups and SMEs',
     summary:
       'Business applications, portals and tools designed around the way your organisation actually works.',
     intro:
@@ -35,6 +36,7 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: 'web-application-development',
     title: 'Web Application Development',
+    heading: 'Custom web application development',
     summary:
       'Responsive, data-driven web applications for customers, partners and internal teams.',
     intro:
@@ -55,6 +57,7 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: 'saas-product-development',
     title: 'SaaS & Product Development',
+    heading: 'MVP development for startups',
     summary:
       'Subscription platforms, MVPs and product modernisation for teams ready to launch or scale.',
     intro:
@@ -75,6 +78,7 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: 'website-ecommerce',
     title: 'Website & E-commerce Development',
+    heading: 'Website development for startups and SMEs in India',
     summary:
       'Corporate websites, catalogues and storefronts with a premium, conversion-focused experience.',
     intro:
@@ -95,6 +99,7 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: 'hybrid-mobile-applications',
     title: 'Hybrid Mobile Applications',
+    heading: 'Business mobile app development',
     summary:
       'Cross-platform applications for shopping, recharge and customer-facing business use.',
     intro:
@@ -114,6 +119,7 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: 'ai-business-automation',
     title: 'AI & Business Automation',
+    heading: 'AI automation for growing businesses',
     summary:
       'Practical AI integrations and workflow automation that reduce manual work.',
     intro:
@@ -230,8 +236,8 @@ export const EXPERIENCE_WORK: WorkItem[] = [
     category: 'Aditya Birla Health Insurance',
     description:
       "Professional contribution to healthcare technology systems. This reflects the founder's previous engagement and is not a direct Ray's Digiverse client project.",
-    href: 'https://adityabirlahealth.com',
-    hrefLabel: 'Reference: adityabirlahealth.com',
+    href: 'https://www.adityabirlahealthinsurance.com',
+    hrefLabel: 'Reference: adityabirlahealthinsurance.com',
   },
   {
     name: 'Banking Technology',
@@ -239,8 +245,8 @@ export const EXPERIENCE_WORK: WorkItem[] = [
     category: 'RBL Bank',
     description:
       "Professional contribution to banking technology systems. This reflects the founder's previous engagement and is not a direct Ray's Digiverse client project.",
-    href: 'https://www.rbl.com',
-    hrefLabel: 'Reference: rbl.com',
+    href: 'https://www.rblbank.com',
+    hrefLabel: 'Reference: rblbank.com',
   },
 ];
 

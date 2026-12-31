@@ -61,6 +61,7 @@ export const PAGE_SEO = {
     description:
       "The page you requested is not on Ray's Digiverse. Return home or contact us about custom software, websites, MVPs or web application development for your team.",
     path: '404',
+    robots: 'noindex, follow',
   },
 } as const satisfies Record<string, PageSeo>;
 

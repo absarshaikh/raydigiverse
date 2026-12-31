@@ -6,6 +6,7 @@ export type NavItem = {
 export type ServiceItem = {
   slug: string;
   title: string;
+  heading: string;
   summary: string;
   intro: string;
   offerings: string[];
@@ -38,4 +39,5 @@ export type PageSeo = {
   description: string;
   path: string;
   keywords?: string;
+  robots?: string;
 };

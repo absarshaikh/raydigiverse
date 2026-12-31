@@ -33,8 +33,8 @@ export class ContactPage implements OnInit {
   readonly form = this.fb.nonNullable.group({
     fullName: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
-    company: ['', Validators.required],
-    phone: ['', [Validators.required, Validators.minLength(8)]],
+    company: [''],
+    phone: [''],
     service: ['', Validators.required],
     budget: ['', Validators.required],
     description: ['', [Validators.required, Validators.minLength(20)]],
@@ -47,6 +47,15 @@ export class ContactPage implements OnInit {
   submit(): void {
     this.success.set('');
     this.error.set('');
+
+    const company = this.form.controls.company.value.trim();
+    const phone = this.form.controls.phone.value.trim();
+    if (company.length === 1) {
+      this.form.controls.company.setErrors({ short: true });
+    }
+    if (phone && phone.replace(/\D/g, '').length < 8) {
+      this.form.controls.phone.setErrors({ short: true });
+    }
 
     if (this.form.invalid) {
       this.form.markAllAsTouched();

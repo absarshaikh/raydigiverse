@@ -185,9 +185,17 @@ app.use(
 app.use((req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
+    .then((response) => {
+      if (response) {
+        writeResponseToNodeResponse(response, res);
+        return;
+      }
+      if (req.method === 'GET' || req.method === 'HEAD') {
+        res.status(404).sendFile(join(browserDistFolder, '404.html'));
+        return;
+      }
+      next();
+    })
     .catch(next);
 });
 

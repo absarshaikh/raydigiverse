@@ -146,6 +146,6 @@ npm ci --legacy-peer-deps
 npm run build
 ```
 
-The static Vercel output is the browser folder. `api/enquiry.mjs` is deployed beside that static output, and the SPA rewrite leaves `/api/` routes alone so `POST /api/enquiry` reaches the function.
+The static Vercel output is the browser folder. Prerendered routes are served as files. Unknown paths return `404.html`. `api/enquiry.mjs` stays available at `/api/enquiry`. `www.raysdigiverse.com` redirects to `https://raysdigiverse.com`.
 
 If a deploy still fails, copy the full Vercel build log. The useful lines are the Node version, the install command, and the first error after `npm run build`.
