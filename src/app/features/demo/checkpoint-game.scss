@@ -1,0 +1,56 @@
+.game {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: white;
+  padding: 18px;
+  box-shadow: 0 16px 36px rgba(23, 25, 31, 0.06);
+}
+
+.game__hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.game__hud p { margin: 0; color: var(--ink-soft); }
+.game__hud strong { color: var(--ink); font-family: var(--font-display); font-size: 1.2rem; }
+.game__hud .btn { margin-left: auto; }
+
+.game__board {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  background: #e7efff;
+  outline: none;
+  touch-action: none;
+}
+
+.game__board:focus-visible { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35); }
+
+.game__pad {
+  display: none;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.game__pad button {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #f7f8fa;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.game__note, .game__help { margin: 12px 0 0; color: var(--ink-soft); }
+.game__help { font-size: 14px; }
+
+@media (max-width: 800px), (hover: none) {
+  .game__pad { display: grid; }
+  .game__hud .btn { margin-left: 0; }
+}

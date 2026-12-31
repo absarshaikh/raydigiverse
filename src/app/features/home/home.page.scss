@@ -184,6 +184,9 @@ h1 {
   }
 }
 
+.game-demo__link { margin: 16px 0 0; }
+.game-demo__link a { color: var(--accent); font-weight: 600; }
+
 @media (max-width: 860px) {
   .hero__grid,
   .split,

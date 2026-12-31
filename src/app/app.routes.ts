@@ -45,6 +45,10 @@ export const routes: Routes = [
           import('./features/contact/contact.page').then((m) => m.ContactPage),
       },
       {
+        path: 'demo',
+        loadComponent: () => import('./features/demo/demo.page').then((m) => m.DemoPage),
+      },
+      {
         path: '**',
         loadComponent: () =>
           import('./features/not-found/not-found.page').then((m) => m.NotFoundPage),
