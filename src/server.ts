@@ -136,7 +136,7 @@ app.post('/api/enquiry', async (req, res) => {
   const apiKey = process.env['RESEND_API_KEY'];
   const to = process.env['CONTACT_TO_EMAIL'] || 'absaramity@gmail.com';
   const from =
-    process.env['CONTACT_FROM_EMAIL'] || "Ray's Digiverse <beth.t@example.com>";
+    process.env['CONTACT_FROM_EMAIL'] || "Ray's Digiverse <onboarding@resend.dev>";
 
   if (apiKey) {
     try {

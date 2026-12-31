@@ -107,7 +107,7 @@ In the Vercel project, open Settings → Environment Variables and set:
 
 1. `RESEND_API_KEY` — the API key from [resend.com](https://resend.com). Do not commit this key.
 2. `CONTACT_TO_EMAIL` — `absaramity@gmail.com`. This is optional because the function already defaults to that address.
-3. `CONTACT_FROM_EMAIL` — optional, but production sending needs a sender Resend has verified. Until then the function uses `Ray's Digiverse <beth.t@example.com>`, which Resend only delivers in test mode.
+3. `CONTACT_FROM_EMAIL` — optional. Until a domain is verified in Resend, the function uses `Ray's Digiverse <onboarding@resend.dev>`. Production sending to other inboxes needs a sender on a domain Resend has verified.
 
 Apply the variables to Production, then redeploy. A new deployment is required after the variables are saved and after this API is pushed.
 

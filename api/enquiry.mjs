@@ -1,5 +1,5 @@
 const DEFAULT_TO_EMAIL = 'absaramity@gmail.com';
-const DEFAULT_FROM_EMAIL = "Ray's Digiverse <beth.t@example.com>";
+const DEFAULT_FROM_EMAIL = "Ray's Digiverse <onboarding@resend.dev>";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function json(status, body) {
