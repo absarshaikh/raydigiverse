@@ -7,7 +7,7 @@
     "start:win": "node scripts/run-ng.mjs serve",
     "serve:4500": "node scripts/run-ng.mjs serve --port 4500",
     "install:win": "npm install --legacy-peer-deps",
-    "build": "node scripts/run-ng.mjs build",
+    "build": "node --max-old-space-size=4096 ./node_modules/@angular/cli/bin/ng.js build",
     "watch": "node scripts/run-ng.mjs build --watch --configuration development",
     "test": "node scripts/run-ng.mjs test",
     "serve:ssr:rays-digiverse": "node dist/rays-digiverse/server/server.mjs"
@@ -15,7 +15,7 @@
   "private": true,
   "packageManager": "npm@10.7.0",
   "engines": {
-    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+    "node": ">=22.12.0"
   },
   "dependencies": {
     "@angular/common": "^21.2.0",

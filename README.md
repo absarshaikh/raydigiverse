@@ -113,11 +113,25 @@ Update public contact details in `src/app/core/data/site-config.ts`, including e
 
 ## Deploy on Vercel
 
-Vercel must not run the global `ng` binary. This repo sets that in `vercel.json`:
+Vercel must not run the global `ng` binary. `vercel.json` sets the project commands. If the dashboard still overrides them, match this checklist:
 
-- Install Command: `npm install --legacy-peer-deps`
-- Build Command: `npm run build`
-- Output Directory: `dist/rays-digiverse/browser`
-- Node.js Version: `22.x` (Angular 21 needs `^20.19`, `^22.12`, or `>=24`)
+1. Framework Preset: Other
+2. Root Directory: `./` (repository root, where `package.json` and `vercel.json` live)
+3. Node.js Version: `22.x` — must be **22.12.0 or newer**. Angular 21 will not build on Node 20.15 or Node 22.0–22.11.
+4. Install Command: `npm ci --legacy-peer-deps`
+5. Build Command: `npm run build`
+6. Output Directory: `dist/rays-digiverse/browser`
+7. Do not set Build Command to `ng build`. Vercel does not install a global Angular CLI, and that fails with `ng: command not found`.
 
-`npm run build` runs `scripts/run-ng.mjs`, which uses the local Angular CLI from `node_modules`.
+`npm run build` calls the local CLI at `node_modules/@angular/cli/bin/ng.js` and raises the Node memory limit for prerender. It does not depend on `scripts/run-ng.mjs`, which is only for local Windows Node discovery.
+
+Local production check:
+
+```powershell
+npm ci --legacy-peer-deps
+npm run build
+```
+
+The static Vercel output is the browser folder. Contact enquiries that `POST /api/enquiry` need the Angular SSR server or a separate API; they are not served by this static output.
+
+If a deploy still fails, copy the full Vercel build log. The useful lines are the Node version, the install command, and the first error after `npm run build`.
