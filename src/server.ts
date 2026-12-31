@@ -134,11 +134,11 @@ app.post('/api/enquiry', async (req, res) => {
   ].join('\n');
 
   const apiKey = process.env['RESEND_API_KEY'];
-  const to = process.env['CONTACT_TO_EMAIL'];
+  const to = process.env['CONTACT_TO_EMAIL'] || 'absaramity@gmail.com';
   const from =
     process.env['CONTACT_FROM_EMAIL'] || "Ray's Digiverse <beth.t@example.com>";
 
-  if (apiKey && to) {
+  if (apiKey) {
     try {
       await sendResendEmail({
         apiKey,
@@ -164,7 +164,7 @@ app.post('/api/enquiry', async (req, res) => {
       return;
     }
   } else {
-    console.info('Enquiry received. Configure RESEND_API_KEY and CONTACT_TO_EMAIL to send email.', record);
+    console.info('Enquiry received. Configure RESEND_API_KEY to send email.', record);
   }
 
   res.json({

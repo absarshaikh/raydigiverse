@@ -99,13 +99,19 @@ This project does not set a Content Security Policy. If one is added later, allo
 
 ## Enquiry email
 
-The contact form always returns an on-screen acknowledgement and stores submissions in `data/enquiries.jsonl`.
+The contact chat and the fallback form both `POST` JSON to `/api/enquiry`. The Angular client is in `src/app/core/services/enquiry.service.ts`. Local SSR handles that path in `src/server.ts` and can also store a copy in `data/enquiries.jsonl`.
 
-To notify the business owner and send a visitor acknowledgement, set:
+On Vercel, `api/enquiry.mjs` handles the same POST. It emails the enquiry with Resend when `RESEND_API_KEY` is set. The recipient defaults to `absaramity@gmail.com` when `CONTACT_TO_EMAIL` is unset.
 
-- `RESEND_API_KEY`
-- `CONTACT_TO_EMAIL`
-- `CONTACT_FROM_EMAIL` (optional)
+In the Vercel project, open Settings → Environment Variables and set:
+
+1. `RESEND_API_KEY` — the API key from [resend.com](https://resend.com). Do not commit this key.
+2. `CONTACT_TO_EMAIL` — `absaramity@gmail.com`. This is optional because the function already defaults to that address.
+3. `CONTACT_FROM_EMAIL` — optional, but production sending needs a sender Resend has verified. Until then the function uses `Ray's Digiverse <beth.t@example.com>`, which Resend only delivers in test mode.
+
+Apply the variables to Production, then redeploy. A new deployment is required after the variables are saved and after this API is pushed.
+
+Copy `.env.example` for local values. Never commit a real API key.
 
 Update public contact details in `src/app/core/data/site-config.ts`, including email, LinkedIn and the canonical domain.
 
@@ -140,6 +146,6 @@ npm ci --legacy-peer-deps
 npm run build
 ```
 
-The static Vercel output is the browser folder. Contact enquiries that `POST /api/enquiry` need the Angular SSR server or a separate API; they are not served by this static output.
+The static Vercel output is the browser folder. `api/enquiry.mjs` is deployed beside that static output, and the SPA rewrite leaves `/api/` routes alone so `POST /api/enquiry` reaches the function.
 
 If a deploy still fails, copy the full Vercel build log. The useful lines are the Node version, the install command, and the first error after `npm run build`.
