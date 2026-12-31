@@ -17,11 +17,12 @@ import { CtaBanner } from '../../shared/components/cta-banner/cta-banner';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { PAGE_SEO } from '../../core/data/seo-pages';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { ShopPreview } from './shop-preview';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [RouterLink, SectionHeading, CtaBanner, RevealDirective],
+  imports: [RouterLink, SectionHeading, CtaBanner, RevealDirective, ShopPreview],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })

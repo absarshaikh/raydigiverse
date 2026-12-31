@@ -1,0 +1,88 @@
+<section class="section shop" aria-labelledby="shop-preview-title">
+  <div class="container">
+    <div class="shop__head">
+      <div>
+        <p class="eyebrow">Storefront preview</p>
+        <h2 id="shop-preview-title">A glimpse of ecommerce we can build.</h2>
+        <p class="lead">
+          Four sample products with add to cart and favourites. This is a local preview, not a live shop or checkout.
+        </p>
+      </div>
+      <div class="shop__tools">
+        <p class="shop__stat">Favourites <strong>{{ favoriteCount() }}</strong></p>
+        <button class="btn btn--ghost shop__cart-btn" type="button" (click)="toggleCart()" [attr.aria-expanded]="cartOpen()">
+          Cart <strong>{{ cartCount() }}</strong>
+        </button>
+      </div>
+    </div>
+
+    <p class="sr-only" aria-live="polite">{{ notice() }}</p>
+
+    <div class="shop__layout">
+      <div class="shop__grid">
+        @for (product of products; track product.id) {
+          <article class="product">
+            <div class="product__art" [class]="'product__art product__art--' + product.tone" aria-hidden="true">
+              <span>{{ product.name.slice(0, 1) }}</span>
+            </div>
+            <div class="product__body">
+              <p class="product__cat">{{ product.category }}</p>
+              <h3>{{ product.name }}</h3>
+              <p class="product__price">{{ formatPrice(product.price) }}</p>
+              <div class="product__actions">
+                <button
+                  class="btn btn--primary"
+                  type="button"
+                  (click)="addToCart(product)"
+                >
+                  {{ qtyInCart(product.id) ? 'Add another' : 'Add to cart' }}
+                </button>
+                <button
+                  class="fav"
+                  type="button"
+                  [class.is-on]="isFavorite(product.id)"
+                  [attr.aria-pressed]="isFavorite(product.id)"
+                  [attr.aria-label]="(isFavorite(product.id) ? 'Remove ' : 'Save ') + product.name + (isFavorite(product.id) ? ' from favourites' : ' to favourites')"
+                  (click)="toggleFavorite(product)"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <aside class="cart" [class.is-open]="cartOpen()" aria-label="Preview cart">
+        <div class="cart__head">
+          <h3>Preview cart</h3>
+          <p>{{ cartCount() }} {{ cartCount() === 1 ? 'item' : 'items' }}</p>
+        </div>
+        @if (cartLines().length === 0) {
+          <p class="cart__empty">Add a sample product to see the cart update here.</p>
+        } @else {
+          <ul>
+            @for (line of cartLines(); track line.id) {
+              <li>
+                <div>
+                  <strong>{{ line.name }}</strong>
+                  <span>{{ formatPrice(line.price) }}</span>
+                </div>
+                <div class="cart__qty">
+                  <button type="button" (click)="changeQty(line.id, -1)" [attr.aria-label]="'Decrease ' + line.name">−</button>
+                  <span>{{ line.qty }}</span>
+                  <button type="button" (click)="changeQty(line.id, 1)" [attr.aria-label]="'Increase ' + line.name">+</button>
+                </div>
+              </li>
+            }
+          </ul>
+          <p class="cart__total"><span>Preview total</span><strong>{{ formatPrice(cartTotal()) }}</strong></p>
+        }
+        <p class="cart__note">Nothing is charged. A real storefront would continue to checkout or an enquiry.</p>
+        <a class="btn btn--ghost" routerLink="/services/website-ecommerce">See website and storefront work</a>
+      </aside>
+    </div>
+  </div>
+</section>
