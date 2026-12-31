@@ -1,0 +1,162 @@
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <p class="eyebrow">Technology & Software Development</p>
+      <h1>Turning Ideas Into Digital Reality.</h1>
+      <p class="lead">
+        A founder-led custom software development company in India. We build enquiry-ready websites and custom web applications on a maintainable Angular stack for startups and SMEs.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" [routerLink]="primary.path">{{ primary.label }}</a>
+        <a class="btn btn--ghost" [routerLink]="secondary.path">{{ secondary.label }}</a>
+      </div>
+      <ul class="caps">
+        @for (item of capabilities; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+    <aside class="hero__panel" aria-hidden="true">
+      <p>Founder-led studio</p>
+      <strong>Engineering. Product. Delivery.</strong>
+      <span>Custom Software · Web Applications · SaaS · Digital Solutions</span>
+    </aside>
+  </div>
+</section>
+
+<section class="offer" appReveal>
+  <div class="container offer__inner">
+    <div class="offer__copy">
+      <p class="eyebrow">{{ offer.eyebrow }} · January intake</p>
+      <h2>{{ offer.sectionTitle }}</h2>
+      <p>{{ offer.sectionText }}</p>
+      <p class="offer__urgency">{{ offer.urgency }}</p>
+      <div class="offer__actions">
+        <a class="btn btn--primary offer__pulse" routerLink="/contact" (click)="claimOffer('home-contact')">
+          {{ offer.contactCta }}
+        </a>
+        <a
+          class="btn btn--ghost"
+          [href]="offerWhatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          (click)="claimOffer('home-whatsapp')"
+        >
+          {{ offer.whatsappCta }}
+        </a>
+      </div>
+    </div>
+    <div class="offer__benefits">
+      @for (item of offer.benefits; track item.title) {
+        <article>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" appReveal>
+    <app-section-heading
+      eyebrow="About"
+      title="Built on Experience. Driven by Innovation."
+      text="Ray's Digiverse is a founder-led technology startup backed by professional software engineering experience and independently developed digital ventures."
+    />
+    <a class="btn btn--ghost" routerLink="/about">Discover Our Story</a>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Services"
+      title="Software built around real business needs."
+      text="Six focused capabilities for startups and growing companies."
+    />
+    <div class="grid-3">
+      @for (item of services; track item.slug) {
+        <a class="card" [routerLink]="['/services', item.slug]" appReveal>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Our Work"
+      title="Independent ventures and professional experience."
+      text="Founder-owned projects are shown separately from previous enterprise engagements."
+    />
+    <h3 class="label">Founder-owned projects</h3>
+    <div class="grid-2">
+      @for (item of owned; track item.name) {
+        <article class="card work" appReveal>
+          <p class="eyebrow">{{ item.category }}</p>
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+          @if (item.href) {
+            <a [href]="item.href" target="_blank" rel="noopener noreferrer">{{ item.hrefLabel }}</a>
+          }
+        </article>
+      }
+    </div>
+    <h3 class="label">Professional enterprise experience</h3>
+    <div class="grid-2">
+      @for (item of experience; track item.name) {
+        <article class="card work work--muted" appReveal>
+          <p class="eyebrow">{{ item.category }}</p>
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <app-section-heading eyebrow="Industries" title="Where we help businesses move forward." />
+    <div class="grid-3">
+      @for (item of industries; track item.slug) {
+        <article class="card" appReveal>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-heading eyebrow="Technology" title="A practical stack for modern products." />
+    <div class="chips">
+      @for (item of tech; track item) {
+        <span class="chip">{{ item }}</span>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <app-section-heading eyebrow="Approach" title="Discover to Support." />
+    <div class="grid-3">
+      @for (item of process; track item.step) {
+        <article class="card" appReveal>
+          <p class="eyebrow">{{ item.step }}</p>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta-banner />

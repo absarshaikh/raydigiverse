@@ -1,0 +1,50 @@
+<header class="header" [class.header--scrolled]="scrolled()">
+  <div class="container header__bar">
+    <a class="brand" routerLink="/" (click)="close()" [attr.aria-label]="brand + ' home'">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__text">{{ brand }}</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      @for (item of nav; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <a class="btn btn--primary header__cta" [routerLink]="cta.path">{{ cta.label }}</a>
+
+    <button
+      class="menu"
+      type="button"
+      [attr.aria-expanded]="open()"
+      aria-controls="mobile-nav"
+      (click)="toggle()"
+    >
+      <span class="sr-only">Menu</span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  @if (open()) {
+    <div class="drawer" id="mobile-nav">
+      @for (item of nav; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+          (click)="close()"
+        >
+          {{ item.label }}
+        </a>
+      }
+      <a class="btn btn--primary" [routerLink]="cta.path" (click)="close()">{{ cta.label }}</a>
+    </div>
+  }
+</header>

@@ -1,0 +1,72 @@
+<app-page-hero
+  eyebrow="Our Work"
+  title="Projects and experience, presented with clear ownership."
+  text="Founder-owned digital ventures are shown separately from previous professional enterprise engagements."
+/>
+
+<section class="section">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Founder-owned projects"
+      title="Independent digital ventures."
+      text="These products were conceptualized and developed independently by the founder."
+    />
+    <div class="grid-2">
+      @for (item of owned; track item.name; let i = $index) {
+        <article class="card project" appReveal>
+          <p class="eyebrow">Project 0{{ i + 1 }} · {{ item.category }}</p>
+          <h2>{{ item.name }}</h2>
+          <p>{{ item.description }}</p>
+          @if (item.href) {
+            <a class="btn btn--ghost" [href]="item.href" target="_blank" rel="noopener noreferrer">
+              {{ item.hrefLabel }}
+            </a>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Professional enterprise experience"
+      title="Previous engagements, not Ray's Digiverse client projects."
+      text="These references describe the founder's earlier professional contributions. Confidential project information is not published."
+    />
+    <div class="grid-2">
+      @for (item of experience; track item.name) {
+        <article class="card" appReveal>
+          <p class="eyebrow">{{ item.category }}</p>
+          <h2>{{ item.name }}</h2>
+          <p>{{ item.description }}</p>
+          @if (item.href) {
+            <a [href]="item.href" target="_blank" rel="noopener noreferrer">{{ item.hrefLabel }}</a>
+          }
+        </article>
+      }
+    </div>
+    <p class="note">
+      Additional professional experience includes projects involving
+      {{ organisations.join(', ') }}.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Additional application development"
+      title="Further delivery experience."
+      text="Selected categories of work completed across professional and independent engagements."
+    />
+    <div class="chips">
+      @for (item of applications; track item) {
+        <span class="chip">{{ item }}</span>
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta-banner />

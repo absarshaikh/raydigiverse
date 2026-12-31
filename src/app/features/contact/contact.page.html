@@ -1,0 +1,93 @@
+<app-page-hero
+  eyebrow="Contact"
+  title="Let's Build Something Meaningful."
+  text="Tell us what you want to build. A short chat is enough — or use the form if you prefer."
+/>
+
+<section class="section">
+  <div class="container layout">
+    <div class="primary">
+      <app-enquiry-chat />
+
+      <details class="form-fallback">
+        <summary>Prefer a form?</summary>
+        <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="grid-2">
+            <label>
+              Full Name
+              <input formControlName="fullName" autocomplete="name" />
+            </label>
+            <label>
+              Business Email
+              <input type="email" formControlName="email" autocomplete="email" />
+            </label>
+            <label>
+              Company Name
+              <input formControlName="company" autocomplete="organization" />
+            </label>
+            <label>
+              Phone Number
+              <input formControlName="phone" autocomplete="tel" />
+            </label>
+            <label>
+              Service Required
+              <select formControlName="service">
+                <option value="">Select a service</option>
+                @for (item of services; track item.slug) {
+                  <option [value]="item.title">{{ item.title }}</option>
+                }
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </label>
+            <label>
+              Estimated Budget
+              <select formControlName="budget">
+                <option value="">Select a range</option>
+                @for (item of budgets; track item) {
+                  <option [value]="item">{{ item }}</option>
+                }
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Project Description
+            <textarea rows="6" formControlName="description"></textarea>
+          </label>
+
+          @if (form.invalid && form.touched) {
+            <p class="hint">Please complete every field. The project description should be at least 20 characters.</p>
+          }
+          @if (success()) {
+            <p class="ok" role="status">{{ success() }}</p>
+          }
+          @if (error()) {
+            <p class="bad" role="alert">{{ error() }}</p>
+          }
+
+          <button class="btn btn--primary" type="submit" [disabled]="submitting()">
+            {{ submitting() ? 'Sending…' : 'Send enquiry' }}
+          </button>
+        </form>
+      </details>
+    </div>
+
+    <aside class="aside">
+      <article class="card">
+        <h2>Other ways to reach us</h2>
+        <p><strong>Business Email</strong><br />{{ site.emailDisplay }}</p>
+        <p>
+          <strong>WhatsApp</strong><br />
+          <a [href]="whatsapp" target="_blank" rel="noopener noreferrer">{{ site.phoneDisplay }}</a>
+        </p>
+        <p><strong>Business Location</strong><br />{{ site.location }}</p>
+        @if (site.linkedinUrl) {
+          <p>
+            <strong>LinkedIn</strong><br />
+            <a [href]="site.linkedinUrl" target="_blank" rel="noopener noreferrer">Ray's Digiverse</a>
+          </p>
+        }
+      </article>
+    </aside>
+  </div>
+</section>

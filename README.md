@@ -110,4 +110,14 @@ Update public contact details in `src/app/core/data/site-config.ts`, including e
 - Our Work
 - Technologies
 - Contact
-"# raydigiverse" 
+
+## Deploy on Vercel
+
+Vercel must not run the global `ng` binary. This repo sets that in `vercel.json`:
+
+- Install Command: `npm install --legacy-peer-deps`
+- Build Command: `npm run build`
+- Output Directory: `dist/rays-digiverse/browser`
+- Node.js Version: `22.x` (Angular 21 needs `^20.19`, `^22.12`, or `>=24`)
+
+`npm run build` runs `scripts/run-ng.mjs`, which uses the local Angular CLI from `node_modules`.

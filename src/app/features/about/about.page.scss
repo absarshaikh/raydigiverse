@@ -1,0 +1,13 @@
+.prose {
+  max-width: 760px;
+}
+
+.prose p,
+.card p {
+  color: var(--ink-soft);
+}
+
+.card h2,
+.card h3 {
+  font-size: 1.4rem;
+}

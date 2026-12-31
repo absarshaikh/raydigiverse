@@ -1,0 +1,88 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.primary,
+.form,
+.aside {
+  display: grid;
+  gap: 16px;
+}
+
+.form-fallback {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  padding: 4px 16px 16px;
+}
+
+.form-fallback summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 12px 0;
+}
+
+.form-fallback .form {
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: white;
+  color: var(--ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid rgba(37, 99, 235, 0.25);
+  border-color: var(--accent);
+}
+
+.hint,
+.aside p {
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.ok {
+  color: #047857;
+  margin: 0;
+}
+
+.bad {
+  color: #b91c1c;
+  margin: 0;
+}
+
+.aside a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

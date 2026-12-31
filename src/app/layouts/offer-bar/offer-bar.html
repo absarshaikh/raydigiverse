@@ -1,0 +1,17 @@
+@if (banner.visible()) {
+  <div class="offer-bar" role="region" aria-label="New Year website offer">
+    <div class="container offer-bar__inner">
+      <p class="offer-bar__copy">
+        <span class="offer-bar__eyebrow">{{ offer.eyebrow }}</span>
+        <strong>{{ offer.barTitle }}</strong>
+        <span class="offer-bar__text">{{ offer.barText }}</span>
+      </p>
+      <div class="offer-bar__actions">
+        <a class="offer-bar__cta" routerLink="/contact" (click)="claim()">{{ offer.barCta }}</a>
+        <button class="offer-bar__close" type="button" (click)="dismiss()" aria-label="Dismiss offer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+}

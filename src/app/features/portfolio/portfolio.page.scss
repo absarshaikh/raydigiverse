@@ -1,0 +1,27 @@
+h2 {
+  font-size: 1.6rem;
+}
+
+.card p,
+.note {
+  color: var(--ink-soft);
+}
+
+.card a:not(.btn) {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.project .btn {
+  margin-top: 8px;
+}
+
+.note {
+  margin-top: 24px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

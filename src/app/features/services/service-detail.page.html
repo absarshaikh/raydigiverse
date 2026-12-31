@@ -1,0 +1,50 @@
+@if (service) {
+  <app-page-hero eyebrow="Service" [title]="service.title" [text]="service.intro" />
+
+  <section class="section">
+    <div class="container grid-2">
+      <article class="card" appReveal>
+        <h2>What we deliver</h2>
+        <ul>
+          @for (item of service.offerings; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </article>
+      <article class="card" appReveal>
+        <h2>What this helps you achieve</h2>
+        <ul>
+          @for (item of service.outcomes; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--muted">
+    <div class="container">
+      <h2>Other services</h2>
+      <div class="links">
+        @for (item of others; track item.slug) {
+          @if (item.slug !== service.slug) {
+            <a class="chip" [routerLink]="['/services', item.slug]">{{ item.title }}</a>
+          }
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-cta-banner [title]="'Need ' + service.title + '?'" />
+} @else {
+  <app-page-hero
+    eyebrow="Services"
+    title="This service page could not be found."
+    text="Explore our current services or start a conversation about your requirement."
+  />
+  <section class="section">
+    <div class="container">
+      <a class="btn btn--primary" routerLink="/services">View all services</a>
+    </div>
+  </section>
+}

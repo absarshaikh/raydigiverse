@@ -1,0 +1,68 @@
+<app-page-hero
+  eyebrow="About Us"
+  title="A founder-led studio for practical digital products."
+  text="Ray's Digiverse brings engineering expertise, entrepreneurial thinking and modern technology together for startups and growing businesses."
+/>
+
+<section class="section">
+  <div class="container prose" appReveal>
+    <app-section-heading eyebrow="Our Story" title="Experience behind the startup." />
+    <p>
+      Ray's Digiverse is a founder-led technology startup focused on building custom software, web applications and digital products for startups and growing businesses.
+    </p>
+    <p>
+      The company is founded on years of professional software engineering experience, enterprise project exposure and independent digital product development.
+    </p>
+    <p>
+      Alongside professional engagements, the founder has independently conceptualized and developed digital ventures, including Fruzzo Beverages and Nizam Jewellers.
+    </p>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container prose" appReveal>
+    <app-section-heading eyebrow="Founder Profile" title="Engineering background with product ownership." />
+    <p>
+      The founder has contributed to projects across healthcare, banking, financial services, retail and enterprise technology environments.
+    </p>
+    <p>
+      That experience includes professional work connected with organisations such as Aditya Birla Health Insurance, RBL Bank, PwC, Saudi Aramco, Accenture and Motilal Oswal. These engagements represent previous professional contributions, not direct client work delivered by Ray's Digiverse.
+    </p>
+    <p>
+      Independent ventures add a second perspective: what it takes to shape a brand, launch a digital presence and keep a product useful after the first release.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2">
+    <article class="card" appReveal>
+      <p class="eyebrow">Our Vision</p>
+      <h2>Practical, scalable and innovative digital solutions.</h2>
+      <p>To empower businesses with practical, scalable and innovative digital solutions.</p>
+    </article>
+    <article class="card" appReveal>
+      <p class="eyebrow">Our Mission</p>
+      <h2>Simplify challenges through thoughtful engineering.</h2>
+      <p>
+        To simplify business challenges through thoughtful engineering, modern technology and user-focused digital experiences.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <app-section-heading eyebrow="Our Values" title="How we work with clients." />
+    <div class="grid-3">
+      @for (item of values; track item.title) {
+        <article class="card" appReveal>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta-banner />
