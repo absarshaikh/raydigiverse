@@ -14,92 +14,167 @@
       </div>
     </div>
 
-    <div class="admin__shell">
-      <div class="admin__bar">
-        <p class="admin__live"><span></span> Sample preview</p>
-        <p class="admin__latest">Latest point · {{ latest().label }} · {{ latest().sales }} sales</p>
-      </div>
-
-      <p class="admin__insight">{{ insight() }} Hover a chart point or bar to read that sample value.</p>
-
-      <div class="admin__kpis">
-        @for (item of kpis(); track item.label) {
-          <article>
-            <p>{{ item.label }}</p>
-            <strong>{{ item.value }}</strong>
-          </article>
-        }
-      </div>
-
-      <div class="admin__charts">
-        <article class="chart" aria-labelledby="sales-line-title">
-          <div class="chart__head">
-            <h3 id="sales-line-title">Sample sales</h3>
-            <p>Line chart · {{ range() === 'week' ? 'Last 7 days' : 'Last 4 weeks' }}</p>
-          </div>
-          <svg
-            class="chart__line"
-            [attr.viewBox]="'0 0 ' + line().width + ' ' + line().height"
-            role="img"
-            [attr.aria-label]="range() === 'week' ? 'Sample sales line for the last 7 days' : 'Sample sales line for the last 4 weeks'"
-          >
-            <polygon [attr.points]="line().area" />
-            <polyline [attr.points]="line().path" />
-            @for (point of line().coords; track point.label) {
-              <circle
-                class="chart__hit"
-                [attr.cx]="point.x"
-                [attr.cy]="point.y"
-                r="12"
-                tabindex="0"
-                [attr.aria-label]="point.label + ' sample sales ' + point.sales"
-                (mouseenter)="showPoint(point.label)"
-                (focus)="showPoint(point.label)"
-              />
-              <circle class="chart__dot" [class.is-on]="activePoint() === point.label" [attr.cx]="point.x" [attr.cy]="point.y" r="4" />
-              <text [attr.x]="point.x" y="168" text-anchor="middle">{{ point.label }}</text>
-            }
-          </svg>
-          <p class="chart__readout" aria-live="polite">{{ readout() }}</p>
-        </article>
-
-        <article class="chart" aria-labelledby="orders-bar-title">
-          <div class="chart__head">
-            <h3 id="orders-bar-title">Sample orders</h3>
-            <p>Bar chart · {{ range() === 'week' ? 'Last 7 days' : 'Last 4 weeks' }}</p>
-          </div>
-          <div class="chart__bars">
-            @for (point of points(); track point.label) {
-              <button
-                class="chart__col"
-                type="button"
-                [class.is-on]="activePoint() === point.label"
-                [attr.data-value]="point.orders"
-                [attr.aria-label]="point.label + ' sample orders ' + point.orders"
-                (mouseenter)="showPoint(point.label)"
-                (focus)="showPoint(point.label)"
-              >
-                <span class="chart__bar" [style.height]="barHeight(point.orders)"></span>
-                <span>{{ point.label }}</span>
-              </button>
-            }
-          </div>
-          <p class="chart__readout" aria-live="polite">{{ readout() }}</p>
-        </article>
-      </div>
-
-      <article class="reports">
-        <h3>Sample reports</h3>
-        <ul>
-          @for (report of reports; track report.name) {
-            <li>
-              <strong>{{ report.name }}</strong>
-              <span>{{ report.detail }}</span>
-            </li>
+    <div class="dash">
+      <aside class="dash__side">
+        <p class="dash__brand"><span>R</span> Ray's Digiverse</p>
+        <nav aria-label="Sample admin menu">
+          @for (item of menuItems; track item) {
+            <button type="button" [class.is-on]="menu() === item" (click)="setMenu(item)">{{ item }}</button>
           }
-        </ul>
-        <a class="btn btn--ghost" routerLink="/services/custom-software-development">See custom software work</a>
-      </article>
+        </nav>
+      </aside>
+
+      <div class="dash__main">
+        <div class="dash__top">
+          <p>Sample admin · {{ menu() }}</p>
+          <div class="dash__tools">
+            <span class="dash__bell" [attr.aria-label]="'Sample open enquiries ' + enquiryCount()">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5H4.5S6 13 6 9Z" /><path d="M10 18.5a2 2 0 0 0 4 0" /></svg>
+              <b>{{ enquiryCount() }}</b>
+            </span>
+            <span class="dash__avatar" aria-hidden="true">RD</span>
+            <span class="dash__menu" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+
+        <p class="dash__insight">{{ insight() }} Hover a chart point or bar to read that sample value.</p>
+
+        <div class="dash__kpis">
+          @for (item of kpis(); track item.label) {
+            <article>
+              <p>{{ item.label }}</p>
+              <strong>{{ item.value }}</strong>
+            </article>
+          }
+        </div>
+
+        <div class="dash__grid">
+          <article class="widget widget--bars" aria-labelledby="orders-bar-title">
+            <h3 id="orders-bar-title">Sample orders</h3>
+            <div class="chart__bars">
+              @for (point of points(); track point.label) {
+                <button
+                  class="chart__col"
+                  type="button"
+                  [class.is-on]="activePoint() === point.label"
+                  [attr.data-value]="point.orders"
+                  [attr.aria-label]="point.label + ' sample orders ' + point.orders"
+                  (mouseenter)="showPoint(point.label)"
+                  (focus)="showPoint(point.label)"
+                >
+                  <span class="chart__bar" [style.height]="barHeight(point.orders)"></span>
+                  <span>{{ point.label }}</span>
+                </button>
+              }
+            </div>
+          </article>
+
+          <article class="widget widget--gauges">
+            <h3>Latest vs peak</h3>
+            <div class="gauges">
+              @for (gauge of gauges(); track gauge.label) {
+                <div class="gauge">
+                  <svg viewBox="0 0 72 72" aria-hidden="true">
+                    <circle cx="36" cy="36" r="28" />
+                    <circle class="gauge__value" cx="36" cy="36" r="28" [attr.stroke-dasharray]="gaugeDash(gauge.ratio)" />
+                  </svg>
+                  <strong>{{ gauge.value }}</strong>
+                  <span>{{ gauge.label }}</span>
+                </div>
+              }
+            </div>
+          </article>
+
+          <article class="widget widget--line" aria-labelledby="sales-line-title">
+            <h3 id="sales-line-title">Sample sales</h3>
+            <svg class="chart__line" [attr.viewBox]="'0 0 ' + line().width + ' ' + line().height" role="img" aria-label="Sample sales line chart">
+              <polygon [attr.points]="line().area" />
+              <polyline [attr.points]="line().path" />
+              @for (point of line().coords; track point.label) {
+                <circle class="chart__hit" [attr.cx]="point.x" [attr.cy]="point.y" r="11" tabindex="0" [attr.aria-label]="point.label + ' sample sales ' + point.sales" (mouseenter)="showPoint(point.label)" (focus)="showPoint(point.label)" />
+                <circle class="chart__dot" [class.is-on]="activePoint() === point.label" [attr.cx]="point.x" [attr.cy]="point.y" r="3.5" />
+                <text [attr.x]="point.x" y="142" text-anchor="middle">{{ point.label }}</text>
+              }
+            </svg>
+          </article>
+
+          <article class="widget widget--area">
+            <h3>Sample order trend</h3>
+            <svg class="chart__line chart__line--pink" [attr.viewBox]="'0 0 ' + orderArea().width + ' ' + orderArea().height" role="img" aria-label="Sample order area chart">
+              <polygon [attr.points]="orderArea().area" />
+              <polyline [attr.points]="orderArea().path" />
+              @for (point of orderArea().coords; track point.label) {
+                <circle class="chart__hit" [attr.cx]="point.x" [attr.cy]="point.y" r="11" tabindex="0" [attr.aria-label]="point.label + ' sample orders ' + point.orders" (mouseenter)="showPoint(point.label)" (focus)="showPoint(point.label)" />
+                <circle class="chart__dot" [class.is-on]="activePoint() === point.label" [attr.cx]="point.x" [attr.cy]="point.y" r="3.5" />
+              }
+            </svg>
+          </article>
+
+          <article class="widget widget--donut">
+            <h3>Sample order mix</h3>
+            <div class="donut">
+              <svg viewBox="0 0 84 84" role="img" aria-label="Sample order mix">
+                @for (slice of mix(); track slice.label) {
+                  <circle
+                    cx="42"
+                    cy="42"
+                    r="28"
+                    [attr.stroke-dasharray]="(slice.share * 175.9).toFixed(1) + ' 175.9'"
+                    [attr.stroke-dashoffset]="(-slice.offset * 175.9).toFixed(1)"
+                  />
+                }
+              </svg>
+              <ul>
+                @for (slice of mix(); track slice.label) {
+                  <li><span>{{ slice.label }}</span><strong>{{ slice.orders }}</strong></li>
+                }
+              </ul>
+            </div>
+          </article>
+
+          <article class="widget widget--progress">
+            <h3>Orders vs peak</h3>
+            <ul class="progress">
+              @for (point of points(); track point.label) {
+                <li>
+                  <button type="button" (mouseenter)="showPoint(point.label)" (focus)="showPoint(point.label)" [class.is-on]="activePoint() === point.label">
+                    <span>{{ point.label }}</span>
+                    <i [style.width]="barHeight(point.orders)"></i>
+                    <strong>{{ point.orders }}</strong>
+                  </button>
+                </li>
+              }
+            </ul>
+          </article>
+
+          <article class="widget widget--ring">
+            <h3>Latest orders</h3>
+            <div class="ring">
+              <svg viewBox="0 0 72 72" aria-hidden="true">
+                <circle cx="36" cy="36" r="28" />
+                <circle class="ring__value" cx="36" cy="36" r="28" [attr.stroke-dasharray]="ringDash()" />
+              </svg>
+              <strong>{{ latest().orders }}</strong>
+              <span>{{ latest().label }} of peak {{ maxOrders() }}</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="chart__readout" aria-live="polite">{{ readout() }}</p>
+
+        <article class="reports">
+          <h3>Sample reports</h3>
+          <ul>
+            @for (report of reports; track report.name) {
+              <li>
+                <strong>{{ report.name }}</strong>
+                <span>{{ report.detail }}</span>
+              </li>
+            }
+          </ul>
+          <a class="btn btn--ghost" routerLink="/services/custom-software-development">See custom software work</a>
+        </article>
+      </div>
     </div>
   </div>
 </section>
