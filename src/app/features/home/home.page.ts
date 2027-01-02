@@ -15,6 +15,7 @@ import { AnalyticsService } from '../../core/services/analytics.service';
 import { SeoService } from '../../core/services/seo.service';
 import { CtaBanner } from '../../shared/components/cta-banner/cta-banner';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
+import { MUMBAI_PAGES } from '../../core/data/mumbai-pages';
 import { PAGE_SEO } from '../../core/data/seo-pages';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { RidgeRide } from '../demo/ridge-ride';
@@ -37,6 +38,7 @@ export class HomePage implements OnInit {
   readonly secondary = SECONDARY_CTA;
   readonly capabilities = CAPABILITIES;
   readonly services = SERVICES;
+  readonly mumbaiPages = MUMBAI_PAGES;
   readonly owned = OWNED_WORK;
   readonly experience = EXPERIENCE_WORK;
   readonly industries = INDUSTRIES;

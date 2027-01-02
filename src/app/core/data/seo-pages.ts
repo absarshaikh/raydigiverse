@@ -7,11 +7,20 @@ export const DEFAULT_KEYWORDS =
 
 export const PAGE_SEO = {
   home: {
-    title: `Custom Software & Websites for Startups | ${BRAND}`,
+    title: `Mumbai Websites, Applications & Content | ${BRAND}`,
     description:
-      'Custom software development company in India for startups and SMEs. Enquiry-ready websites, web apps and MVPs on a maintainable Angular stack. Book a call.',
+      "Ray's Digiverse in Mira Road East builds applications, websites, website maintenance, campaign pages, about us pages and static content for businesses in Mumbai.",
     path: '',
-    keywords: DEFAULT_KEYWORDS,
+    keywords:
+      'application development Mumbai, website development Mumbai, website maintenance Mumbai, campaign pages Mumbai, about us pages Mumbai, static content Mumbai',
+  },
+  mumbai: {
+    title: `Mumbai Website and Application Services | ${BRAND}`,
+    description:
+      "Mumbai services from Ray's Digiverse: application development, websites, website maintenance, campaign pages, simple about us pages and static content.",
+    path: 'mumbai',
+    keywords:
+      'website development Mumbai, application development Mumbai, website maintenance Mumbai, campaign pages Mumbai',
   },
   about: {
     title: `Founder-Led Software Studio in India | ${BRAND}`,

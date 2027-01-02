@@ -40,6 +40,15 @@ export const routes: Routes = [
           import('./features/technologies/technologies.page').then((m) => m.TechnologiesPage),
       },
       {
+        path: 'mumbai',
+        loadComponent: () => import('./features/mumbai/mumbai.page').then((m) => m.MumbaiPage),
+      },
+      {
+        path: 'mumbai/:slug',
+        loadComponent: () =>
+          import('./features/mumbai/mumbai-detail.page').then((m) => m.MumbaiDetailPage),
+      },
+      {
         path: 'contact',
         loadComponent: () =>
           import('./features/contact/contact.page').then((m) => m.ContactPage),

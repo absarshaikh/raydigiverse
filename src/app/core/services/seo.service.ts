@@ -81,7 +81,7 @@ export class SeoService {
           name: SITE.name,
           url: SITE.url,
           description: DEFAULT_SEO.description,
-          areaServed: 'IN',
+          areaServed: ['IN', 'Mumbai'],
           slogan: SITE.tagline,
           telephone: SITE.phoneDisplay,
           ...(SITE.email ? { email: SITE.email } : {}),

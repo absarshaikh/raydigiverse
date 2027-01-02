@@ -28,6 +28,15 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
         }
       </div>
     </section>
+    <section class="section section--muted">
+      <div class="container">
+        <h2>Mumbai services</h2>
+        <p>
+          Looking for application development, a website, website maintenance, campaign pages, a simple about us page or static content in Mumbai?
+          <a routerLink="/mumbai">See the Mumbai service pages</a>.
+        </p>
+      </div>
+    </section>
     <app-cta-banner />
   `,
   styles: `

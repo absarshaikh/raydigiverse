@@ -5,7 +5,7 @@
       <h1>Custom software and websites for startups.</h1>
       <p class="tagline">Turning Ideas Into Digital Reality.</p>
       <p class="lead">
-        A founder-led custom software development company in India. We build enquiry-ready websites and custom web applications on a maintainable Angular stack for startups and SMEs.
+        A founder-led studio in Mira Road East, working with businesses in Mumbai. We build applications, websites, website maintenance, campaign pages, simple about us pages and static content, plus custom web applications on a maintainable Angular stack.
       </p>
       <div class="hero__actions">
         <a class="btn btn--primary" [routerLink]="primary.path">{{ primary.label }}</a>
@@ -84,6 +84,25 @@
         </a>
       }
     </div>
+  </div>
+</section>
+
+<section class="section" id="mumbai-services">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Mumbai"
+      title="Application, website and content work for Mumbai."
+      text="Ray's Digiverse builds these pages and products for businesses in Mumbai. Each service has its own page, with the scope written in plain language."
+    />
+    <div class="grid-3">
+      @for (item of mumbaiPages; track item.slug) {
+        <a class="card" [routerLink]="['/mumbai', item.slug]" appReveal>
+          <h3>{{ item.label }}</h3>
+          <p>{{ item.description }}</p>
+        </a>
+      }
+    </div>
+    <p class="mumbai-more"><a routerLink="/mumbai">See all Mumbai services</a></p>
   </div>
 </section>
 

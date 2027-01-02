@@ -16,6 +16,20 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   {
+    path: 'mumbai/:slug',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      return [
+        { slug: 'application' },
+        { slug: 'website' },
+        { slug: 'website-maintenance' },
+        { slug: 'campaign-pages' },
+        { slug: 'about-us-pages' },
+        { slug: 'static-content' },
+      ];
+    },
+  },
+  {
     path: '**',
     renderMode: RenderMode.Prerender,
   },
