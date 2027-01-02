@@ -11,6 +11,8 @@ type ChartPoint = {
 
 type LineCoord = {
   label: string;
+  sales: number;
+  orders: number;
   x: number;
   y: number;
 };
@@ -41,6 +43,7 @@ const MONTH: ChartPoint[] = [
 })
 export class AdminPreview {
   readonly range = signal<RangeKey>('week');
+  readonly activePoint = signal<string | null>(null);
   readonly reports = [
     { name: 'Daily sales summary', detail: 'Sample orders, refunds, and net sales.' },
     { name: 'Product performance', detail: 'Sample units sold for the preview catalogue.' },
@@ -62,6 +65,8 @@ export class AdminPreview {
     const innerHeight = plotBottom - top;
     const coords: LineCoord[] = points.map((point, index) => ({
       label: point.label,
+      sales: point.sales,
+      orders: point.orders,
       x: left + (points.length === 1 ? innerWidth / 2 : (index * innerWidth) / (points.length - 1)),
       y: top + innerHeight - (point.sales / max) * innerHeight,
     }));
@@ -84,9 +89,25 @@ export class AdminPreview {
           { label: 'Open enquiries', value: '17' },
         ],
   );
+  readonly insight = computed(() => {
+    const peak = this.points().reduce((best, point) => (point.sales > best.sales ? point : best));
+    const span = this.range() === 'week' ? 'day' : 'week';
+    return `${peak.label} is the sample peak ${span}: ${peak.sales} sales and ${peak.orders} orders.`;
+  });
+  readonly latest = computed(() => this.points()[this.points().length - 1]);
+  readonly readout = computed(() => {
+    const label = this.activePoint();
+    const point = this.points().find((item) => item.label === label) ?? this.latest();
+    return `${point.label} · ${point.sales} sample sales · ${point.orders} sample orders`;
+  });
 
   setRange(range: RangeKey): void {
     this.range.set(range);
+    this.activePoint.set(null);
+  }
+
+  showPoint(label: string): void {
+    this.activePoint.set(label);
   }
 
   barHeight(value: number): string {

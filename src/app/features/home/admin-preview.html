@@ -3,9 +3,9 @@
     <div class="admin__head">
       <div>
         <p class="eyebrow">Admin preview</p>
-        <h2 id="admin-preview-title">A glimpse of sales charts and reports.</h2>
+        <h2 id="admin-preview-title">See sales, orders, and follow-up in one clear admin view.</h2>
         <p class="lead">
-          Sample KPIs, a line chart, a bar chart, and a short reports list. This is a preview of an admin panel, not a live dashboard.
+          Choose Ray's Digiverse when the team needs a readable panel for the numbers already in the business. This is sample preview data, not a live dashboard.
         </p>
       </div>
       <div class="admin__range" role="group" aria-label="Sample sales range">
@@ -14,63 +14,92 @@
       </div>
     </div>
 
-    <div class="admin__kpis">
-      @for (item of kpis(); track item.label) {
-        <article>
-          <p>{{ item.label }}</p>
-          <strong>{{ item.value }}</strong>
-        </article>
-      }
-    </div>
+    <div class="admin__shell">
+      <div class="admin__bar">
+        <p class="admin__live"><span></span> Sample preview</p>
+        <p class="admin__latest">Latest point · {{ latest().label }} · {{ latest().sales }} sales</p>
+      </div>
 
-    <div class="admin__charts">
-      <article class="chart" aria-labelledby="sales-line-title">
-        <div class="chart__head">
-          <h3 id="sales-line-title">Sample sales</h3>
-          <p>Line chart · {{ range() === 'week' ? 'Last 7 days' : 'Last 4 weeks' }}</p>
-        </div>
-        <svg
-          class="chart__line"
-          [attr.viewBox]="'0 0 ' + line().width + ' ' + line().height"
-          role="img"
-          [attr.aria-label]="range() === 'week' ? 'Sample sales line for the last 7 days' : 'Sample sales line for the last 4 weeks'"
-        >
-          <polygon [attr.points]="line().area" />
-          <polyline [attr.points]="line().path" />
-          @for (point of line().coords; track point.label) {
-            <circle [attr.cx]="point.x" [attr.cy]="point.y" r="4" />
-            <text [attr.x]="point.x" y="168" text-anchor="middle">{{ point.label }}</text>
-          }
-        </svg>
-      </article>
+      <p class="admin__insight">{{ insight() }} Hover a chart point or bar to read that sample value.</p>
 
-      <article class="chart" aria-labelledby="orders-bar-title">
-        <div class="chart__head">
-          <h3 id="orders-bar-title">Sample orders</h3>
-          <p>Bar chart · {{ range() === 'week' ? 'Last 7 days' : 'Last 4 weeks' }}</p>
-        </div>
-        <div class="chart__bars" role="img" [attr.aria-label]="range() === 'week' ? 'Sample order bars for the last 7 days' : 'Sample order bars for the last 4 weeks'">
-          @for (point of points(); track point.label) {
-            <div class="chart__col">
-              <span class="chart__bar" [style.height]="barHeight(point.orders)"></span>
-              <span>{{ point.label }}</span>
-            </div>
-          }
-        </div>
-      </article>
-    </div>
-
-    <article class="reports">
-      <h3>Sample reports</h3>
-      <ul>
-        @for (report of reports; track report.name) {
-          <li>
-            <strong>{{ report.name }}</strong>
-            <span>{{ report.detail }}</span>
-          </li>
+      <div class="admin__kpis">
+        @for (item of kpis(); track item.label) {
+          <article>
+            <p>{{ item.label }}</p>
+            <strong>{{ item.value }}</strong>
+          </article>
         }
-      </ul>
-      <a class="btn btn--ghost" routerLink="/services/custom-software-development">See custom software work</a>
-    </article>
+      </div>
+
+      <div class="admin__charts">
+        <article class="chart" aria-labelledby="sales-line-title">
+          <div class="chart__head">
+            <h3 id="sales-line-title">Sample sales</h3>
+            <p>Line chart · {{ range() === 'week' ? 'Last 7 days' : 'Last 4 weeks' }}</p>
+          </div>
+          <svg
+            class="chart__line"
+            [attr.viewBox]="'0 0 ' + line().width + ' ' + line().height"
+            role="img"
+            [attr.aria-label]="range() === 'week' ? 'Sample sales line for the last 7 days' : 'Sample sales line for the last 4 weeks'"
+          >
+            <polygon [attr.points]="line().area" />
+            <polyline [attr.points]="line().path" />
+            @for (point of line().coords; track point.label) {
+              <circle
+                class="chart__hit"
+                [attr.cx]="point.x"
+                [attr.cy]="point.y"
+                r="12"
+                tabindex="0"
+                [attr.aria-label]="point.label + ' sample sales ' + point.sales"
+                (mouseenter)="showPoint(point.label)"
+                (focus)="showPoint(point.label)"
+              />
+              <circle class="chart__dot" [class.is-on]="activePoint() === point.label" [attr.cx]="point.x" [attr.cy]="point.y" r="4" />
+              <text [attr.x]="point.x" y="168" text-anchor="middle">{{ point.label }}</text>
+            }
+          </svg>
+          <p class="chart__readout" aria-live="polite">{{ readout() }}</p>
+        </article>
+
+        <article class="chart" aria-labelledby="orders-bar-title">
+          <div class="chart__head">
+            <h3 id="orders-bar-title">Sample orders</h3>
+            <p>Bar chart · {{ range() === 'week' ? 'Last 7 days' : 'Last 4 weeks' }}</p>
+          </div>
+          <div class="chart__bars">
+            @for (point of points(); track point.label) {
+              <button
+                class="chart__col"
+                type="button"
+                [class.is-on]="activePoint() === point.label"
+                [attr.data-value]="point.orders"
+                [attr.aria-label]="point.label + ' sample orders ' + point.orders"
+                (mouseenter)="showPoint(point.label)"
+                (focus)="showPoint(point.label)"
+              >
+                <span class="chart__bar" [style.height]="barHeight(point.orders)"></span>
+                <span>{{ point.label }}</span>
+              </button>
+            }
+          </div>
+          <p class="chart__readout" aria-live="polite">{{ readout() }}</p>
+        </article>
+      </div>
+
+      <article class="reports">
+        <h3>Sample reports</h3>
+        <ul>
+          @for (report of reports; track report.name) {
+            <li>
+              <strong>{{ report.name }}</strong>
+              <span>{{ report.detail }}</span>
+            </li>
+          }
+        </ul>
+        <a class="btn btn--ghost" routerLink="/services/custom-software-development">See custom software work</a>
+      </article>
+    </div>
   </div>
 </section>
