@@ -7,7 +7,7 @@
     "start:win": "node scripts/run-ng.mjs serve",
     "serve:4500": "node scripts/run-ng.mjs serve --port 4500",
     "install:win": "npm install --legacy-peer-deps",
-    "build": "node --max-old-space-size=4096 ./node_modules/@angular/cli/bin/ng.js build",
+    "build": "node --max-old-space-size=4096 ./node_modules/@angular/cli/bin/ng.js build && node scripts/preload-home.mjs",
     "watch": "node scripts/run-ng.mjs build --watch --configuration development",
     "test": "node scripts/run-ng.mjs test",
     "serve:ssr:rays-digiverse": "node dist/rays-digiverse/server/server.mjs"

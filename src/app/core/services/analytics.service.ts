@@ -15,6 +15,7 @@ export class AnalyticsService {
   private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
   private started = false;
+  private loaded = false;
   private measurementId = '';
 
   start(): void {
@@ -25,7 +26,12 @@ export class AnalyticsService {
 
     this.started = true;
     this.measurementId = measurementId;
-    this.loadGtag(measurementId);
+    const boot = () => this.loadGtag(measurementId);
+    const onInteract = () => boot();
+    window.addEventListener('pointerdown', onInteract, { once: true, passive: true });
+    window.addEventListener('keydown', onInteract, { once: true });
+    window.addEventListener('scroll', onInteract, { once: true, passive: true });
+    window.setTimeout(boot, 12000);
     const landingPath = this.router.url || '/';
     let skipLandingNavigation = true;
     this.router.events
@@ -60,6 +66,10 @@ export class AnalyticsService {
   }
 
   private loadGtag(measurementId: string): void {
+    if (this.loaded) {
+      return;
+    }
+    this.loaded = true;
     const analyticsWindow = window as AnalyticsWindow;
     analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
     analyticsWindow.gtag = function gtag() {

@@ -97,7 +97,11 @@
       title="Ridge Ride"
       text="An original browser game. Ride the cream adventure bike across offroad trails, clear bumps and hurdles, and reach the finish. This is a studio demo, not a client project."
     />
-    <app-ridge-ride />
+    @defer (on viewport) {
+      <app-ridge-ride />
+    } @placeholder {
+      <div class="game-placeholder" aria-hidden="true"></div>
+    }
     <p class="game-demo__link"><a routerLink="/demo">Open the game demo page</a></p>
   </div>
 </section>

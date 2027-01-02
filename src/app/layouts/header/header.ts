@@ -26,9 +26,14 @@ export class Header {
 
   @HostListener('window:scroll')
   onScroll(): void {
-    if (typeof window === 'undefined') {
+    if (typeof window === 'undefined' || this.scrollFrame) {
       return;
     }
-    this.scrolled.set(window.scrollY > 8);
+    this.scrollFrame = requestAnimationFrame(() => {
+      this.scrollFrame = 0;
+      this.scrolled.set(window.scrollY > 8);
+    });
   }
+
+  private scrollFrame = 0;
 }

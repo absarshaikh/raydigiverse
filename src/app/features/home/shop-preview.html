@@ -28,12 +28,21 @@
           class="product"
           [style.--rx]="tiltX(product.id)"
           [style.--ry]="tiltY(product.id)"
-          (pointerenter)="previewHover(product.id)"
+          (pointerenter)="previewHover($event, product.id)"
           (pointermove)="tiltCard($event, product.id)"
           (pointerleave)="leaveCard(product.id)"
         >
           <div class="product__media">
-            <img [src]="shownImage(product).src" [alt]="product.name + ', ' + shownImage(product).label + ' view'" width="640" height="640" />
+            <img
+              [src]="shownImage(product).src"
+              [srcset]="shownImage(product).srcset"
+              sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 270px"
+              [alt]="product.name + ', ' + shownImage(product).label + ' view'"
+              width="720"
+              height="720"
+              loading="lazy"
+              decoding="async"
+            />
             <button
               class="fav"
               type="button"
@@ -55,7 +64,7 @@
                   [attr.aria-label]="product.name + ' ' + view.label + ' view'"
                   (click)="selectView(product.id, index)"
                 >
-                  <img [src]="view.src" alt="" width="48" height="48" />
+                  <img [src]="view.thumb" alt="" width="96" height="96" loading="lazy" decoding="async" />
                 </button>
               }
             </div>
@@ -101,7 +110,7 @@
     <ul>
       @for (line of cartLines(); track line.id) {
         <li>
-          <img [src]="line.image" [alt]="line.name" width="72" height="72" />
+          <img [src]="line.image" [alt]="line.name" width="72" height="72" loading="lazy" decoding="async" />
           <div class="cart__info">
             <strong>{{ line.name }}</strong>
             <span>{{ formatPrice(line.price) }}</span>

@@ -23,9 +23,7 @@ export class RevealDirective implements AfterViewInit, OnDestroy {
       return;
     }
 
-    const rect = node.getBoundingClientRect();
-    const inView = rect.top < window.innerHeight && rect.bottom > 0;
-    if (inView || typeof IntersectionObserver === 'undefined') {
+    if (typeof IntersectionObserver === 'undefined') {
       node.classList.add('is-visible');
       return;
     }
