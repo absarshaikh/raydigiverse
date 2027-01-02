@@ -9,6 +9,7 @@ export type EnquiryPayload = {
   phone: string;
   service: string;
   budget: string;
+  websiteType?: string;
   description: string;
 };
 

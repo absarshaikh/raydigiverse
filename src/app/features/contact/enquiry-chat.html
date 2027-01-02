@@ -34,7 +34,7 @@
       }
 
       @if (chips().length && !typing() && step() !== 'sending') {
-        <div class="chips" role="group" [attr.aria-label]="step() === 'service' ? 'Service options' : 'Quick replies'">
+        <div class="chips" role="group" [attr.aria-label]="step() === 'service' ? 'Service options' : step() === 'websiteType' ? 'Website type options' : 'Quick replies'">
           @for (chip of chips(); track chip) {
             <button type="button" class="chip" (click)="choose(chip)">{{ chip }}</button>
           }

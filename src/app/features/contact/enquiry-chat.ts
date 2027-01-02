@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SITE, whatsappHref } from '../../core/data/site-config';
-import { BUDGETS, SERVICES } from '../../core/data/site-content';
+import { SERVICES } from '../../core/data/site-content';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { EnquiryPayload, EnquiryService } from '../../core/services/enquiry.service';
 
@@ -35,7 +35,7 @@ type ChatStep =
   | 'company'
   | 'phone'
   | 'description'
-  | 'budget'
+  | 'websiteType'
   | 'confirm'
   | 'sending'
   | 'done'
@@ -83,11 +83,18 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
     phone: '',
     service: '',
     budget: '',
+    websiteType: '',
     description: '',
   };
 
   readonly serviceChips = [...SERVICES.map((item) => item.title), 'Not sure yet'];
-  readonly budgetChips = [...BUDGETS];
+  readonly websiteTypeChips = [
+    'Static website',
+    'Ecommerce store',
+    'Marketing or campaign site',
+    'Business website',
+    'Web application',
+  ];
 
   constructor() {
     this.push('assistant', "Hello — I'm the Ray's Digiverse assistant. What are you looking to build?");
@@ -199,8 +206,8 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
         return ['Skip for now'];
       case 'phone':
         return ['Skip for now'];
-      case 'budget':
-        return this.budgetChips;
+      case 'websiteType':
+        return this.websiteTypeChips;
       case 'confirm':
         return ['Send enquiry', 'Start over'];
       case 'error':
@@ -320,8 +327,8 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
       this.answers.phone = value;
     } else if (step === 'description') {
       this.answers.description = value;
-    } else if (step === 'budget') {
-      this.answers.budget = value;
+    } else if (step === 'websiteType') {
+      this.answers.websiteType = value;
     } else {
       return;
     }
@@ -354,10 +361,10 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
         text: 'Tell me a little about the project — goals, users, or what success looks like.',
       },
       description: {
-        step: 'budget',
-        text: 'What budget range should we plan around?',
+        step: 'websiteType',
+        text: 'Which type of website or application should we plan for?',
       },
-      budget: {
+      websiteType: {
         step: 'confirm',
         text: this.summaryText(),
       },
@@ -375,7 +382,7 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
   private summaryText(): string {
     const company = this.answers.company || 'not specified';
     const phone = this.answers.phone || 'not specified';
-    return `Here is what I have: ${this.answers.service}; ${this.answers.fullName}; ${this.answers.email}; company ${company}; phone ${phone}; budget ${this.answers.budget}. Shall I send this enquiry?`;
+    return `Here is what I have: ${this.answers.service}; ${this.answers.fullName}; ${this.answers.email}; company ${company}; phone ${phone}; website type ${this.answers.websiteType}. Shall I send this enquiry?`;
   }
 
   private send(): void {
@@ -419,6 +426,7 @@ export class EnquiryChat implements AfterViewChecked, OnDestroy {
     this.answers.phone = '';
     this.answers.service = '';
     this.answers.budget = '';
+    this.answers.websiteType = '';
     this.answers.description = '';
     this.draft.set('');
     this.hint.set('');

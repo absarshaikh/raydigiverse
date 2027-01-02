@@ -22,6 +22,7 @@ type EnquiryBody = {
   phone?: string;
   service?: string;
   budget?: string;
+  websiteType?: string;
   description?: string;
 };
 
@@ -63,9 +64,10 @@ app.post('/api/enquiry', async (req, res) => {
   const phone = String(body.phone ?? '').trim();
   const service = String(body.service ?? '').trim();
   const budget = String(body.budget ?? '').trim();
+  const websiteType = String(body.websiteType ?? '').trim();
   const description = String(body.description ?? '').trim();
 
-  if (!fullName || !email || !service || !budget || !description) {
+  if (!fullName || !email || !service || !description || (!budget && !websiteType)) {
     res.status(400).json({
       ok: false,
       message: 'Please complete the required enquiry fields before sending.',
@@ -97,6 +99,7 @@ app.post('/api/enquiry', async (req, res) => {
     phone,
     service,
     budget,
+    websiteType,
     description,
   };
 
@@ -116,7 +119,8 @@ app.post('/api/enquiry', async (req, res) => {
     `Company: ${company || 'Not provided'}`,
     `Phone: ${phone || 'Not provided'}`,
     `Service: ${service}`,
-    `Budget: ${budget}`,
+    ...(websiteType ? [`Website type: ${websiteType}`] : []),
+    ...(budget ? [`Budget: ${budget}`] : []),
     '',
     description,
   ].join('\n');

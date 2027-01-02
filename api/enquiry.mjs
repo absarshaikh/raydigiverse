@@ -53,9 +53,10 @@ export async function POST(request) {
   const phone = readField(body, 'phone', 40);
   const service = readField(body, 'service', 120);
   const budget = readField(body, 'budget', 80);
+  const websiteType = readField(body, 'websiteType', 80);
   const description = readField(body, 'description', 4000);
 
-  if (!fullName || !email || !service || !budget || !description) {
+  if (!fullName || !email || !service || !description || (!budget && !websiteType)) {
     return json(400, {
       ok: false,
       message: 'Please complete the required enquiry fields before sending.',
@@ -95,7 +96,8 @@ export async function POST(request) {
     `Company: ${company || 'Not provided'}`,
     `Phone: ${phone || 'Not provided'}`,
     `Service: ${service}`,
-    `Budget: ${budget}`,
+    ...(websiteType ? [`Website type: ${websiteType}`] : []),
+    ...(budget ? [`Budget: ${budget}`] : []),
     '',
     description,
   ].join('\n');
